@@ -1006,7 +1006,7 @@ tr:hover { background: var(--mist); }
                                     <!-- VOTED_WITH_GOP_HEADER <th style="cursor: pointer;" onclick="sortTable('voted_with_gop')">Voted with GOP ↕</th> -->
                                     <th scope="col" tabindex="0" data-sort="age" aria-sort="none" onclick="sortTable('age')" onkeydown="rvThKey(event, 'age')">Age<span class="rv-sort" aria-hidden="true"></span></th>
                                     <th scope="col" tabindex="0" data-sort="decisive_betrayals" aria-sort="none" title="Votes where Dems had the power to block the bill" onclick="sortTable('decisive_betrayals')" onkeydown="rvThKey(event, 'decisive_betrayals')">Deciding Votes<span class="rv-sort" aria-hidden="true"></span></th>
-                                    <th scope="col" tabindex="0" data-sort="absent" aria-sort="none" onclick="sortTable('absent')" onkeydown="rvThKey(event, 'absent')">Conveniently Absent<span class="rv-sort" aria-hidden="true"></span></th>
+                                    <th scope="col" tabindex="0" data-sort="absent" aria-sort="none" onclick="sortTable('absent')" onkeydown="rvThKey(event, 'absent')" title="Every vote missed. Only 'missed key votes' (absences that changed the outcome) count toward the tier; see the member card.">Absences<span class="rv-sort" aria-hidden="true"></span></th>
                                     <th scope="col" tabindex="0" data-sort="voted_against_dems" aria-sort="none" onclick="sortTable('voted_against_dems')" onkeydown="rvThKey(event, 'voted_against_dems')">Voted Against Dems<span class="rv-sort" aria-hidden="true"></span></th>
                                     <th scope="col" tabindex="0" data-sort="pattern" aria-sort="none" onclick="sortTable('pattern')" onkeydown="rvThKey(event, 'pattern')">Pattern<span class="rv-sort" aria-hidden="true"></span></th>
                                 </tr>
@@ -2520,7 +2520,8 @@ function rvBuildCardHTML(member, photoSrc) {
         <!-- Nov 30 2026 first version wrapped to 2 lines and was covered by the pills: Yes = blockable votes &middot; Missed = absent when the GOP won by &le; Dems absent -->
         <div class="rv3-cap" style="white-space:nowrap;">Yes: blockable votes &middot; Missed: GOP won by &le; Dems absent</div>
         <div class="rv3-sec">
-            <div class="rv3-pill"><span>Skipped Work</span><b>${rvNum(member.absent)}</b></div>
+            <!-- before Nov 30 2026 evening (label overstated: this is ALL absences): <div class="rv3-pill"><span>Skipped Work</span><b>${rvNum(member.absent)}</b></div> -->
+            <div class="rv3-pill"><span>All Absences</span><b>${rvNum(member.absent)}</b></div>
             <div class="rv3-pill"><span>Against Dem Bills</span><b>${rvNum(member.voted_against_dems)}</b></div>
         </div>
         <div class="rv3-foot">
@@ -2594,7 +2595,7 @@ function rvBuildCardHTML_dark_v2(member, photoSrc) {
         </div>
 
         <div class="rv-stats">
-            <div class="rv-stat"><div class="rv-lbl">Skipped Work</div><div class="rv-num y">${rvNum(member.absent)}</div></div>
+            <div class="rv-stat"><div class="rv-lbl">All Absences</div><div class="rv-num y">${rvNum(member.absent)}</div></div>
             <div class="rv-stat"><div class="rv-lbl">Against Dem Bills</div><div class="rv-num b">${rvNum(member.voted_against_dems)}</div></div>
         </div>
         <div class="rv-foot">rotatingvillains.org</div>
@@ -3448,8 +3449,9 @@ async function copyPosterImage() {
             <div style="border-top:1px solid #1a1a1a; padding-top:14px; margin-bottom:14px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#555; line-height:1.7; text-align:left;">
                 <strong>How tiers work.</strong> Tiers use roll-call votes from the 111th, 116th, 118th and 119th Congresses, years when Democrats had enough votes to affect outcomes.
                 A <em>deciding vote</em> is a YES on a Republican-backed measure Democrats could have blocked. A <em>missed</em> vote is an absence on a measure the GOP won by no more than the number of absent Democrats.
-                <strong>Rotating Villain:</strong> 26 or more of these combined, or 6+ deciding votes plus 52+ NO votes against Democratic bills.
-                <strong>Strategic Rotator:</strong> 7 or more combined, or 3+ deciding votes plus 26+ NO votes against Democratic bills.
+                <strong>Rotating Villain:</strong> 26 or more of these combined, or 6+ deciding votes plus 47+ NO votes on measures most Democrats voted for.
+                <strong>Strategic Rotator:</strong> 7 or more combined, or 3+ deciding votes plus 24+ NO votes on measures most Democrats voted for.
+                <!-- before Nov 30 2026 evening (52+ / 26+ NO votes against Democratic bills; the count wrongly included votes where most Democrats also voted NO) -->
                 Everyone is judged by the same rule. The test is mechanical: it counts votes by the numbers and does not judge each measure's merit, so some counted votes are amendments or reporting requirements rather than major bills. Every counted vote can be opened from the roster and verified at voteview.com. AIPAC figures count only AIPAC's own committees (direct gifts and United Democracy Project spending for the member); earmarked gifts are listed separately and only when matched to the recipient's own filing; 2026 data is incomplete.
             </div>
             <div style="border-top:1px solid #1a1a1a; padding-top:14px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#444; line-height:1.7;">
