@@ -8,8 +8,8 @@
     <!-- Preload key fonts to prevent FOUT -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800&family=Bebas+Neue&family=Oswald:wght@700&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800&family=Bebas+Neue&family=Oswald:wght@700&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800&family=Bebas+Neue&family=Oswald:wght@700&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@400;500;600&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@800&family=Bebas+Neue&family=Oswald:wght@700&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         /* Hide ALL text until fonts load to prevent flash */
         body {
@@ -460,6 +460,10 @@
             }
         }
     
+        </style>
+    <!-- THEME v2 + TITLE CASE OVERRIDES below are kept verbatim but inert (media="not all").
+         Remove the media attribute to restore the old dark HUD look. -->
+    <style id="rv-theme-v2-disabled" media="not all">
         /* ============================================================
            THEME v2 (preview) — matches the new member card.
            Scoped overrides only; remove this block to revert the look.
@@ -599,11 +603,211 @@
 .header h1, .section h2, .alert-banner h2 { text-transform: none !important; }
 /* ===== END TITLE CASE OVERRIDES ===== */
 </style>
+<style id="rv-theme-v3">
+/* =====================================================================
+   THEME v3 - "New Look" (Nov 2026): Soft Linen paper, ink, marigold, cobalt, coral, teal, mist.
+   Tokens first, then class-based rules. Rules marked INTERIM target elements that are
+   inline-styled inside the JS templates; steps 3-6 replace them with shared classes.
+   Revert: add media="not all" to this <style> and remove it from #rv-theme-v2-disabled.
+   ===================================================================== */
+:root {
+    --ink: #15172A;  --paper: #FFF6D6;  --white: #FFFFFF;
+    --marigold: #FFC21A;  --cobalt: #2F45E0;  --coral: #F4573F;
+    --teal: #14B8A6;  --teal-text: #0E8F81;
+    --mist: #EDEAF8;  --slate: #4A4E69;  --line: #E4E1F2;
+    --font-display: 'Schibsted Grotesk', sans-serif;
+    --font-body: 'Instrument Sans', sans-serif;
+    --font-mono: 'Martian Mono', monospace;
+    --bw: 2.5px;  --r-card: 22px;  --r-tile: 18px;
+    --shadow: 6px 6px 0 var(--ink);
+}
+body { font-family: var(--font-body); background: var(--paper); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+
+/* ---- hero ---- */
+.header {
+    background: var(--paper); border: var(--bw) solid var(--ink); border-radius: var(--r-card);
+    box-shadow: var(--shadow); padding: 48px 24px;
+}
+.header h1 {
+    font-family: var(--font-display); font-weight: 900; color: var(--ink); text-shadow: none;
+    font-size: clamp(3rem, 9vw, 6.5rem); line-height: .95; letter-spacing: -.04em; margin-bottom: 20px;
+}
+.header .subtitle { color: var(--slate); font-size: 1.2rem; }
+.header .congress-info { font-family: var(--font-mono); font-size: .85rem; color: var(--slate); opacity: 1; }
+.highlight { background: var(--marigold); color: var(--ink); padding: 0 8px; border-radius: 8px; font-weight: 700; }
+
+/* ---- sections ---- */
+.section {
+    background: var(--white); border: var(--bw) solid var(--ink); border-left: var(--bw) solid var(--ink);
+    border-radius: var(--r-card); box-shadow: var(--shadow); padding: 32px;
+}
+.section h2, .alert-banner h2 {
+    font-family: var(--font-display); font-weight: 900; color: var(--ink);
+    font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.03em; line-height: 1.1;
+}
+.alert-banner {
+    background: var(--mist); border: var(--bw) solid var(--ink); border-left: var(--bw) solid var(--ink);
+    border-radius: var(--r-card); box-shadow: var(--shadow);
+}
+.alert-banner p { color: var(--slate); font-size: 1.1rem; }
+.alert-banner .stats { gap: 22px; }
+.alert-banner .stat {
+    background: var(--white); border: var(--bw) solid var(--ink); border-left: var(--bw) solid var(--ink);
+    border-radius: var(--r-tile); box-shadow: var(--shadow); color: var(--ink);
+}
+.alert-banner .stat:nth-child(1) { transform: rotate(-2deg); }
+.alert-banner .stat:nth-child(2) { transform: rotate(1.5deg); background: var(--marigold); }
+.alert-banner .stat:nth-child(3) { transform: rotate(1deg); background: var(--cobalt); color: var(--white); }
+.alert-banner .stat:nth-child(4) { transform: rotate(-1.5deg); }
+.alert-banner .stat-value { font-family: var(--font-mono); font-weight: 600; font-size: 2.6rem; color: var(--ink); text-shadow: none; }
+.alert-banner .stat:nth-child(1) .stat-value { color: var(--coral); }
+.alert-banner .stat:nth-child(3) .stat-value { color: var(--white); }
+.alert-banner .stat:nth-child(4) .stat-value { color: var(--teal-text); }
+.alert-banner .stat-label { font-family: var(--font-display); font-weight: 700; font-size: .85rem; letter-spacing: 0; text-transform: none; color: inherit; }
+
+/* ---- controls (search + state filter) ---- */
+.controls label { font-family: var(--font-display); font-weight: 700; font-size: .9rem; letter-spacing: 0; text-transform: none; color: var(--slate); }
+.controls select, .controls input {
+    background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 999px;
+    padding: 11px 20px; font-family: var(--font-body); font-size: 1rem;
+}
+.controls select:hover, .controls input:hover, .controls input:focus, .controls select:focus { border-color: var(--cobalt); box-shadow: none; }
+/* Filters panel (Nov 30 2026) */
+.rv-filters { margin: 0 0 14px; }
+.rv-filters > summary { display: inline-block; cursor: pointer; list-style: none; background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 999px;
+    padding: 11px 22px; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+.rv-filters > summary::-webkit-details-marker { display: none; }
+.rv-filters > summary::after { content: ' \25BE'; }
+.rv-filters[open] > summary::after { content: ' \25B4'; }
+.rv-filters > summary:hover, .rv-filters > summary:focus-visible { border-color: var(--cobalt); outline: none; }
+.rv-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 18px; margin: 16px 0 14px; }
+.rv-fgroup { display: flex; flex-direction: column; gap: 6px; }
+.rv-fgroup label { font-family: var(--font-display); font-weight: 700; font-size: .9rem; color: var(--slate); }
+.rv-fgroup select { background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 999px; padding: 10px 16px; font-family: var(--font-body); font-size: 1rem; min-height: 44px; }
+.rv-fgroup select:hover, .rv-fgroup select:focus { border-color: var(--cobalt); outline: none; }
+.rv-filter-checks { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.rv-filter-checks legend { font-family: var(--font-display); font-weight: 700; font-size: .9rem; color: var(--slate); padding: 0; margin-bottom: 8px; }
+.rv-fcheck { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: var(--font-body); font-size: 1rem; color: var(--ink); cursor: pointer; }
+.rv-fcheck input { width: 20px; height: 20px; accent-color: var(--cobalt); }
+.rv-fcount { color: var(--slate); font-family: var(--font-mono); font-size: .8rem; }
+.rv-roster-count { min-height: 1.3em; margin: -4px 0 12px; font-family: var(--font-mono); font-size: .85rem; color: var(--slate); }
+
+/* ---- roster table ---- */
+#membersSection .scroll-container { background: var(--white); border: var(--bw) solid var(--ink); border-radius: var(--r-tile); box-shadow: var(--shadow); }
+table { font-family: var(--font-body); }
+th {
+    background: var(--ink); color: var(--white); border-bottom: 0; cursor: pointer;
+    font-family: var(--font-display); font-weight: 700; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+}
+th:hover { background: #23264A; }
+td { border-bottom: 1.5px solid var(--line); }
+tr:hover { background: var(--mist); }
+/* INTERIM: row cells are inline-styled in renderTableRows(); step 4 moves these to classes */
+/* retired Nov 2026 (replaced by #rv-roster-styles): #mainTable td:first-child button { font-family: var(--font-display) !important; font-weight: 700 !important; font-size: 1rem !important; color: var(--cobalt) !important; } */
+/* retired Nov 2026 (replaced by #rv-roster-styles): #mainTable td:nth-child(3) { font-family: var(--font-mono) !important; font-weight: 500; font-size: .9rem !important; color: var(--slate) !important; } */
+/* retired Nov 2026 (replaced by #rv-roster-styles): #mainTable td button.clickable { font-family: var(--font-mono) !important; font-weight: 600 !important; font-size: 1rem !important; color: var(--ink) !important; text-decoration: underline dotted; text-underline-offset: 4px; } */
+
+/* ---- tier badges (stickers) ---- */
+.badge {
+    font-family: var(--font-display); font-weight: 700; font-size: .78rem; letter-spacing: 0; text-transform: none;
+    color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 14px; min-width: 0; transform: none; background: var(--white);
+}
+.badge-danger  { background: var(--coral); }
+.badge-warning { background: var(--marigold); }
+.badge-info    { background: var(--teal); }
+.badge-limited { background: #E4E3EC; }
+
+/* ---- modals ---- */
+.modal { background: rgba(21,23,42,.72); }
+.modal-content { background: var(--paper); border: var(--bw) solid var(--ink); border-radius: var(--r-card); box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+.modal-header { background: var(--ink); border-bottom: 0; }
+.modal-header h2 { color: var(--white); font-family: var(--font-display); font-weight: 800; }
+.close { color: var(--white); }
+.close:hover { color: var(--marigold); }
+.vote-item { background: var(--mist); border: var(--bw) solid var(--ink); border-left: var(--bw) solid var(--ink); border-radius: 14px; }
+.vote-item-title { color: var(--ink); font-family: var(--font-display); font-weight: 800; }
+.vote-item-link { color: var(--cobalt); font-weight: 600; }
+.vote-item-description, .vote-item-details { color: var(--slate); }
+.betrayer-tag { background: var(--coral); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; font-family: var(--font-body); font-weight: 600; }
+.betrayer-tag.absent { background: var(--marigold); color: var(--ink); border: 2px solid var(--ink); }
+
+/* ---- top of page: strip, top bar, hero (approved "New Look" mockup) ---- */
+.container { max-width: 1240px; }
+.rv-strip { margin: -20px -20px 0; background: var(--coral); border-bottom: var(--bw) solid var(--ink); padding: 9px 24px; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.rv-topbar { max-width: 1240px; margin: 0 auto; padding: 20px 0; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; }
+.rv-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 900; font-size: clamp(30px, 4.6vw, 44px); letter-spacing: -.03em; color: var(--ink); text-decoration: none; } /* was 26px */
+.rv-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.rv-nav a { border: var(--bw) solid var(--ink); border-radius: 999px; padding: 8px 16px; background: var(--white); color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+.rv-nav a:hover { background: var(--coral); }
+.rv-hero { max-width: 1240px; margin: 0 auto; padding: 32px 0 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.rv-hero-copy { flex: 1 1 520px; min-width: 0; }
+.rv-eyebrow { display: inline-block; background: var(--white); border: 0; /* was var(--bw) solid var(--ink) */ border-radius: 999px; padding: 12px 24px; font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 26px; box-shadow: 5px 5px 0 var(--ink); /* button look, matches .rv-btn; was 6px 14px / 12px */ }
+.rv-hero h1 { margin: 0 0 22px; font-family: var(--font-display); font-weight: 900; font-size: clamp(2.6rem, 7vw, 5.25rem); line-height: 1.04; letter-spacing: -.04em; color: var(--ink); }
+.rv-mark { display: inline-block; background: var(--coral); padding: .02em .14em .06em; margin-top: .08em; line-height: 1; border-radius: 12px; }
+.rv-hero p { margin: 0 0 30px; max-width: 560px; font-size: 1.25rem; line-height: 1.55; color: var(--slate); }
+.rv-hero p.rv-note { margin: 28px 0 0; font-family: var(--font-mono); font-size: .75rem; line-height: 1.8; color: var(--slate); }
+.rv-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.rv-btn { display: inline-block; background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 999px; padding: 15px 30px; font-family: var(--font-display); font-weight: 800; font-size: 15px; text-decoration: none; box-shadow: 5px 5px 0 var(--ink); }
+.rv-btn-primary { background: var(--cobalt); color: var(--white); }
+.rv-btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
+.rv-hero-stats { flex: 1 1 400px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.rv-hero-stats .stat { background: var(--white); border: var(--bw) solid var(--ink); border-radius: var(--r-tile); padding: 22px 20px; box-shadow: var(--shadow); color: var(--ink); text-align: left; }
+.rv-hero-stats .stat:nth-child(1) { transform: rotate(-2deg); }
+.rv-hero-stats .stat:nth-child(2) { transform: rotate(1.5deg); background: var(--cobalt); color: var(--white); margin-top: 22px; }
+.rv-hero-stats .stat:nth-child(3) { transform: rotate(1deg); background: var(--coral); color: var(--ink); }
+.rv-hero-stats .stat:nth-child(4) { transform: rotate(-1.5deg); margin-top: 22px; background: var(--ink); color: var(--white); }
+.rv-hero-stats .stat-value { font-family: var(--font-mono); font-weight: 600; font-size: 2.5rem; line-height: 1.1; color: var(--ink); }
+.rv-hero-stats .stat:nth-child(1) .stat-value { color: var(--coral); }
+.rv-hero-stats .stat:nth-child(2) .stat-value { color: var(--white); }
+.rv-hero-stats .stat:nth-child(3) .stat-value { color: var(--ink); }
+.rv-hero-stats .stat:nth-child(4) .stat-value { color: var(--marigold); }
+.rv-hero-stats .stat-label { font-family: var(--font-display); font-weight: 700; font-size: .85rem; margin-top: 4px; }
+@media (max-width: 768px) {
+    .rv-strip { margin: -10px -10px 0; padding: 9px 14px; font-size: 12px; }
+    .rv-hero { gap: 28px; padding: 20px 0 36px; }
+    .rv-hero-stats { gap: 14px; }
+    .rv-hero-stats .stat-value { font-size: 1.9rem; }
+}
+#posterModal button { font-family: var(--font-display) !important; }
+
+/* ---- footer (ink, per the approved look) ---- */
+.rv-footer { background: var(--ink) !important; border-top: var(--bw) solid var(--ink) !important; }
+.rv-footer, .rv-footer div, .rv-footer em { color: #C9CCDF !important; font-family: var(--font-body) !important; }
+.rv-footer > div > div:first-child { color: var(--white) !important; font-family: var(--font-display) !important; font-weight: 900; font-size: 1.4rem !important; letter-spacing: -.02em; }
+.rv-footer a { color: var(--marigold) !important; }
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 </head>
 <body>
+    <div class="rv-strip">Vote data from Voteview &middot; Congresses 111, 116, 117, 118&ndash;119 &middot; <span class="last-updated">Last Updated: November 11, 2026</span></div>
+    <header class="rv-topbar">
+        <a href="#top" class="rv-brand">
+            <svg width="52" height="52" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#FFC21A" stroke="#15172A" stroke-width="2.5"/><circle cx="17" cy="7" r="4" fill="#F4573F" stroke="#15172A" stroke-width="2"/><circle cx="26" cy="21" r="4" fill="#2F45E0" stroke="#15172A" stroke-width="2"/><circle cx="8" cy="21" r="4" fill="#14B8A6" stroke="#15172A" stroke-width="2"/></svg>
+            Rotating Villains
+        </a>
+        <nav class="rv-nav" aria-label="Sections">
+            <a href="#membersSection">Members</a>
+            <!-- hidden sections (restore with their sections): Industries #categorySection, Trends #trendSection, Blocked Bills #killingTheirOwnSection -->
+            <a href="#closestCallsSection">Closest Calls</a>
+        </nav>
+    </header>
+    <section class="rv-hero" id="top">
+        <div class="rv-hero-copy">
+            <div class="rv-eyebrow">Congressional accountability</div>
+            <h1>One <span class="rv-mark">betrayal</span> at a time.</h1>
+            <p>Exposing the Democrats who strategically vote with Republicans or conveniently go missing&mdash;allowing GOP bills to pass while maintaining plausible deniability.</p>
+            <div class="rv-cta">
+                <a class="rv-btn rv-btn-primary" href="#membersSection">Search the roster</a>
+                <a class="rv-btn" href="#closestCallsSection">See the closest calls</a>
+            </div>
+            <p class="rv-note">Covering <strong>2009-2010, 2019-2020, 2021-2022, 2023-2026</strong> (Congresses 111, 116, 117, 118-119). The years when Democrats had enough votes to win, making each betrayal a deliberate choice. Congress 117 (2021-2022) counted for anti-Democratic votes only &mdash; Dems controlled the agenda.</p>
+        </div>
+        <div class="rv-hero-stats" id="heroStats" aria-label="Key numbers"></div>
+    </section>
     <div class="container">
+        <!-- OLD HEADER (replaced by the strip / top bar / hero above, Nov 2026):
         <div class="header">
             <h1>Rotating Villains</h1>
             <div class="subtitle">
@@ -617,16 +821,16 @@
                 <span class="last-updated">🔄 Last Updated: November 11, 2026</span>
             </div>
         </div>
-
+        -->
 
         <div id="mainDashboard"></div>
     </div>
 
-    <div id="betrayalModal" class="modal">
+    <div id="betrayalModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
             <div class="modal-header">
                 <h2 id="modalTitle"></h2>
-                <span class="close" onclick="closeModal()">&times;</span>
+                <span class="close" role="button" tabindex="0" aria-label="Close" onclick="closeModal()" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); closeModal(); }">&times;</span>
             </div>
             <div class="modal-body" id="modalBody"></div>
         </div>
@@ -636,6 +840,24 @@
         let fullData = null;
         let enrichedVillains = [];
         let currentSort = { column: 'betrayal_rate', direction: 'desc' };
+
+        /* ── TIER CONFIG: single source of truth for tier names (Nov 2026 rename) ──
+           The data field `pattern` now stores these canonical names. Older/cached data
+           may still contain legacy values; rvTier() maps them so nothing breaks:
+             'Super Villain' -> 'Rotating Villain'      'Rare' -> 'Rarely Rotates'
+           rank drives the Pattern column sort (higher = more villainous). */
+        const RV_TIERS = {
+            'Rotating Villain':  { label: 'Rotating Villain',  plural: 'Rotating Villains',  badge: 'badge-danger',  rank: 3 },
+            'Strategic Rotator': { label: 'Strategic Rotator', plural: 'Strategic Rotators', badge: 'badge-warning', rank: 2 },
+            'Rarely Rotates':    { label: 'Rarely Rotates',    plural: 'Rarely Rotates',     badge: 'badge-info',    rank: 1 },
+            'Limited Record':    { label: 'Limited Record',    plural: 'Limited Record',     badge: 'badge-limited', rank: 0 }
+        };
+        const RV_TIER_ALIASES = { 'Super Villain': 'Rotating Villain', 'Rare': 'Rarely Rotates' };
+        /* Returns the canonical tier name for any stored pattern value, or null if unknown. */
+        function rvTier(pattern) {
+            const name = RV_TIER_ALIASES[pattern] || pattern;
+            return RV_TIERS[name] ? name : null;
+        }
 
         async function loadData() {
             try {
@@ -649,12 +871,29 @@
             } catch (error) {
                 console.error('Error loading data:', error);
                 document.getElementById('mainDashboard').innerHTML = 
-                    '<div class="alert-banner"><h2>⚠️ Error Loading Data</h2><p>Failed to load the betrayals data. Please refresh the page.</p></div>';
+                    '<div class="alert-banner"><h2>Error Loading Data</h2><p>Failed to load the betrayals data. Please refresh the page.</p></div>';
             }
         }
 
+        /* Hero sticker tiles (Nov 2026). All numbers come from the loaded data. */
+        function renderHeroStats() {
+            const el = document.getElementById('heroStats');
+            if (!el || !fullData || !fullData.summary) return;
+            const tierCount = name => enrichedVillains.filter(v => rvTier(v.pattern) === name).length;
+            const tiles = [
+                { value: fullData.summary.total_winnable_votes_lost, label: 'Winnable Votes Lost' },
+                { value: fullData.summary.total_rotating_villains,   label: 'Total Members' },
+                { value: tierCount('Rotating Villain'),              label: RV_TIERS['Rotating Villain'].plural },
+                { value: tierCount('Strategic Rotator'),             label: RV_TIERS['Strategic Rotator'].plural }
+            ];
+            el.innerHTML = tiles.map(t =>
+                `<div class="stat"><div class="stat-value">${t.value}</div><div class="stat-label">${t.label}</div></div>`
+            ).join('');
+        }
+
         function renderDashboard() {
-            const superVillains = enrichedVillains.filter(v => v.pattern === 'Super Villain');
+            renderHeroStats();
+            const rotatingVillainTier = enrichedVillains.filter(v => rvTier(v.pattern) === 'Rotating Villain');
             const strategicRotators = enrichedVillains.filter(v => v.pattern === 'Strategic Rotator');
             
             const states = [...new Set(enrichedVillains.map(v => v.state))].sort();
@@ -662,11 +901,13 @@
 
             document.getElementById('mainDashboard').innerHTML = `
 
-        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:30px; align-items:center; padding:0 20px;">
+        <div class="rv-oldnav" style="display:none !important; flex-direction:column; gap:10px; margin-bottom:30px; align-items:center; padding:0 20px;">
             <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-                <a href="#membersSection" style="text-decoration:none;">
+                <!-- OLD NAV: Members (replaced by .rv-topbar nav, Nov 2026)
+<a href="#membersSection" style="text-decoration:none;">
                     <button style="background:#1a1a1a; border:2px solid #d4af37; color:#d4af37; padding:16px 32px; font-family:'Bebas Neue',sans-serif; font-size:1.3rem; cursor:pointer; letter-spacing:2px;">👥 Members</button>
                 </a>
+-->
 <!-- BY INDUSTRY hidden
                 <a href="#categorySection" style="text-decoration:none;">
                     <button style="background:#1a1a1a; border:2px solid #b22222; color:#ff6b6b; padding:16px 32px; font-family:'Bebas Neue',sans-serif; font-size:1.3rem; cursor:pointer; letter-spacing:2px;">🏭 BY INDUSTRY</button>
@@ -682,11 +923,14 @@
                     <button style="background:#1a1a1a; border:2px solid #4682b4; color:#6ab0ff; padding:16px 32px; font-family:'Bebas Neue',sans-serif; font-size:1.3rem; cursor:pointer; letter-spacing:2px;">🗡️ KILLING THEIR OWN</button>
                 </a>
                 -->
-                <a href="#closestCallsSection" style="text-decoration:none;">
+                <!-- OLD NAV: Closest Calls (replaced by .rv-topbar nav, Nov 2026)
+<a href="#closestCallsSection" style="text-decoration:none;">
                     <button style="background:#1a1a1a; border:2px solid #d4af37; color:#d4af37; padding:16px 32px; font-family:'Bebas Neue',sans-serif; font-size:1.3rem; cursor:pointer; letter-spacing:2px;">🔥 Closest Calls</button>
                 </a>
+-->
             </div>
-            <div style="font-family:'Bebas Neue',sans-serif; font-size:0.75rem; letter-spacing:3px; color:#444; text-transform:uppercase; padding:4px 0; border-top:1px solid #2a2a2a; border-bottom:1px solid #2a2a2a; width:100%; text-align:center;">
+            <!-- SISTER SITES (Wage Watch, Nepo Depot, Billionaires Hate You) removed Nov 2026; delete this comment wrapper to restore.
+<div style="font-family:'Bebas Neue',sans-serif; font-size:0.75rem; letter-spacing:3px; color:#444; text-transform:uppercase; padding:4px 0; border-top:1px solid #2a2a2a; border-bottom:1px solid #2a2a2a; width:100%; text-align:center;">
                 ── Sister Sites ──
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
@@ -694,17 +938,19 @@
                 <a href="./nepodepot/" style="background:#1a1a1a; border:2px solid #9b59b6; color:#c39bd3; padding:16px 32px; font-family:'Bebas Neue',sans-serif; font-size:1.3rem; cursor:pointer; letter-spacing:2px; text-decoration:none; display:inline-block;">👑 Nepo Depot</a>
                 <a href="./billionaireshateyou/" style="background:#1a1a1a; border:2px solid #cc0000; color:#ff4444; padding:16px 32px; font-family:'Bebas Neue',sans-serif; font-size:1.3rem; cursor:pointer; letter-spacing:2px; text-decoration:none; display:inline-block;">🤑 Billionaires Hate You</a>
             </div>
+-->
         </div>
 
 
                 <div class="alert-banner">
-                    <h2>⚠️ Total Betrayals</h2>
+                    <h2>Total Betrayals</h2>
                     <p style="font-size: 1.2rem; margin-top: 10px; line-height: 1.6;">
                         Democrats had the votes to block <span class="highlight">${fullData.summary.total_winnable_votes_lost} Republican bills</span> 
                         but chose not to — using a rotating cast of <span class="highlight">${fullData.summary.total_rotating_villains} members</span> 
                         who strategically take turns voting with the GOP or being conveniently absent.
                     </p>
-                    <div class="stats">
+                    <!-- Stat tiles moved to the hero (#heroStats, renderHeroStats) Nov 2026.
+<div class="stats">
                         <div class="stat">
                             <div class="stat-value">${fullData.summary.total_winnable_votes_lost}</div>
                             <div class="stat-label">Winnable Votes Lost</div>
@@ -714,50 +960,55 @@
                             <div class="stat-label">Total Members</div>
                         </div>
                         <div class="stat">
-                            <div class="stat-value">${superVillains.length}</div>
-                            <div class="stat-label">Super Villains</div>
+                            <div class="stat-value">${rotatingVillainTier.length}</div>
+                            <div class="stat-label">${RV_TIERS['Rotating Villain'].plural}</div>
                         </div>
                         <div class="stat">
                             <div class="stat-value">${strategicRotators.length}</div>
                             <div class="stat-label">Strategic Rotators</div>
                         </div>
                     </div>
+-->
                 </div>
 
                 
                 <div class="section" id="membersSection">
-                    <h2>🎯 The Full Roster</h2>
+                    <h2>The Full Roster</h2>
                     
                     <div class="controls">
                         <div>
-                            <label for="searchBox">🔍 Find Your Rep:</label>
+                            <label for="searchBox">Find Your Rep:</label>
                             <input type="text" id="searchBox" placeholder="Search by name..." onkeyup="filterTable()">
                         </div>
                         <div>
-                            <label for="stateFilter">📍 State:</label>
+                            <label for="stateFilter">State:</label>
                             <select id="stateFilter" onchange="filterTable()">
                                 <option value="all">All States</option>
                                 ${stateOptions}
                             </select>
                         </div>
                     </div>
+                    <!-- Nov 30 2026: the single grouped "Other" select (id otherFilter) was replaced by the Filters panel below (one menu per group) -->
+                    ${rvFilterPanelHTML(enrichedVillains)}
+                    <div id="rvRosterCount" class="rv-roster-count" aria-live="polite"></div>
                     
                     <p class="mobile-hide" style="margin-bottom: 20px; opacity: 0.9; font-size: 1.05rem;">
-                        💡 <strong>Click the numbers</strong> to see exactly which votes each member betrayed on.
+                        <strong>Click the numbers</strong> to see exactly which votes each member betrayed on. Hover or tap a colored pill for what it means.
                     </p>
+                    <!-- legend replaced by hover popups (Nov 2026); to restore, put the rvPillLegendHTML() call back here -->
                     
                     <div class="scroll-container">
                         <table id="mainTable">
                             <thead>
                                 <tr>
-                                    <th style="cursor: pointer;" onclick="sortTable('name')">Member ↕</th>
-                                    <th style="cursor: pointer;" onclick="sortTable('state')">State</th>
+                                    <th scope="col" tabindex="0" data-sort="name" aria-sort="none" onclick="sortTable('name')" onkeydown="rvThKey(event, 'name')">Member<span class="rv-sort" aria-hidden="true"></span></th>
+                                    <th scope="col" tabindex="0" data-sort="state" aria-sort="none" onclick="sortTable('state')" onkeydown="rvThKey(event, 'state')">State<span class="rv-sort" aria-hidden="true"></span></th>
                                     <!-- VOTED_WITH_GOP_HEADER <th style="cursor: pointer;" onclick="sortTable('voted_with_gop')">Voted with GOP ↕</th> -->
-                                    <th style="cursor: pointer;" onclick="sortTable('age')">Age</th>
-                                    <th style="cursor: pointer;" onclick="sortTable('decisive_betrayals')" title="Votes where Dems had the power to block the bill">Deciding Votes</th>
-                                    <th style="cursor: pointer;" onclick="sortTable('absent')">Conveniently Absent</th>
-                                    <th style="cursor: pointer;" onclick="sortTable('voted_against_dems')">Voted Against Dems</th>
-                                    <th style="cursor: pointer;" onclick="sortTable('pattern')">Pattern</th>
+                                    <th scope="col" tabindex="0" data-sort="age" aria-sort="none" onclick="sortTable('age')" onkeydown="rvThKey(event, 'age')">Age<span class="rv-sort" aria-hidden="true"></span></th>
+                                    <th scope="col" tabindex="0" data-sort="decisive_betrayals" aria-sort="none" title="Votes where Dems had the power to block the bill" onclick="sortTable('decisive_betrayals')" onkeydown="rvThKey(event, 'decisive_betrayals')">Deciding Votes<span class="rv-sort" aria-hidden="true"></span></th>
+                                    <th scope="col" tabindex="0" data-sort="absent" aria-sort="none" onclick="sortTable('absent')" onkeydown="rvThKey(event, 'absent')">Conveniently Absent<span class="rv-sort" aria-hidden="true"></span></th>
+                                    <th scope="col" tabindex="0" data-sort="voted_against_dems" aria-sort="none" onclick="sortTable('voted_against_dems')" onkeydown="rvThKey(event, 'voted_against_dems')">Voted Against Dems<span class="rv-sort" aria-hidden="true"></span></th>
+                                    <th scope="col" tabindex="0" data-sort="pattern" aria-sort="none" onclick="sortTable('pattern')" onkeydown="rvThKey(event, 'pattern')">Pattern<span class="rv-sort" aria-hidden="true"></span></th>
                                 </tr>
                             </thead>
                             <tbody id="tableBody">
@@ -769,7 +1020,7 @@
 
 
         <div class="section" id="categorySection" style="display:none;">
-            <h2>🏭 Betrayals by Industry & Policy Area</h2>
+            <h2>Betrayals by Industry & Policy Area</h2>
             <p style="margin-bottom: 20px; opacity: 0.9; font-size: 1.05rem;">
                 Which policy areas see the most Democratic crossovers? Education, Housing and Tech see the highest average — nearly every Dem caves when these come up.
             </p>
@@ -780,7 +1031,7 @@
         </div>
 
                         <div class="section" id="trendSection" style="display:none;">
-                    <h2>📈 Betrayal Trends Across Congresses</h2>
+                    <h2>Betrayal Trends Across Congresses</h2>
                     <p style="margin-bottom: 10px; opacity: 0.9; font-size: 1.05rem;">
                         Tracking how Democratic crossover voting has evolved — more Dems are betraying, but fewer per vote. The rotating villain pattern in action.
                     </p>
@@ -798,12 +1049,12 @@
 
 
         <div class="section" id="killingTheirOwnSection" style="display:none;">
-            <h2>🗡️ Killing Their Own — Democrats Blocking Democratic Bills</h2>
+            <h2>Killing Their Own — Democrats Blocking Democratic Bills</h2>
             <p style="margin-bottom: 10px; opacity: 0.9; font-size: 1.05rem;">
                 The betrayal goes both ways. These Democrats voted NO on their own party's bills and progressive amendments — blocking meaningful legislation from passing.
             </p>
             <p style="margin-bottom: 20px; font-size: 0.85rem; color: #666; font-family: 'JetBrains Mono', monospace;">
-                📅 Data covers <span style="color:#d4af37;">Congresses 111, 116, 118 &amp; 119</span> 
+                Data covers <span style="color:#d4af37;">Congresses 111, 116, 118 &amp; 119</span> 
                 (2009–2011, 2019–2021, 2023–2027) — the years when Democrats held enough seats to win, 
                 making each NO vote a deliberate choice. 
                 Last updated: <span style="color:#d4af37;" id="ktoLastUpdated"></span>
@@ -813,11 +1064,11 @@
             <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
                 <button onclick="showKTO('bills')" id="ktoBillsBtn"
                     style="background:#b22222; border:none; color:#fff; padding:10px 20px; font-family:'Bebas Neue',sans-serif; font-size:0.9rem; cursor:pointer; letter-spacing:1px;">
-                    📋 FAILED DEM BILLS
+                    FAILED DEM BILLS
                 </button>
                 <button onclick="showKTO('amendments')" id="ktoAmendBtn"
                     style="background:#1a1a1a; border:2px solid #d4af37; color:#d4af37; padding:10px 20px; font-family:'Bebas Neue',sans-serif; font-size:0.9rem; cursor:pointer; letter-spacing:1px;">
-                    ⚡ BLOCKED PROGRESSIVE AMENDMENTS
+                    BLOCKED PROGRESSIVE AMENDMENTS
                 </button>
             </div>
             
@@ -825,6 +1076,15 @@
         </div>
 
                         <div class="section" id="closestCallsSection">
+                    <h2>Closest Calls &mdash; Where 1+ Dems Were the Deciding Vote</h2>
+                    <p style="margin-bottom: 20px; opacity: 0.9; font-size: 1.05rem;">
+                        These votes passed by razor-thin margins where 1-10 Democratic crossovers were the deciding factor. Every single one of these Dems could have stopped the bill.
+                    </p>
+                    <p class="rv-cc-note" id="closestCallsNote"></p>
+                    <div id="closestCalls"></div>
+                </div>
+                <!-- OLD Closest Calls markup (500px scroll box), replaced Nov 2026:
+                <div class="section" id="closestCallsSection">
                     <h2>🔥 Closest Calls — Where 1+ Dems Were the Deciding Vote</h2>
                     <p style="margin-bottom: 20px; opacity: 0.9; font-size: 1.05rem;">
                         These votes passed by razor-thin margins where 1-10 Democratic crossovers were the deciding factor. Every single one of these Dems could have stopped the bill.
@@ -833,6 +1093,7 @@
                         <div id="closestCalls"></div>
                     </div>
                 </div>
+                -->
 
                 <div style="text-align: center; margin-top: 40px; padding: 20px; opacity: 0.7;">
                     <p style="font-size: 1rem;">Rotating Villains | Congresses 111, 116, 118-119 (2009-2010, 2019-2020, 2023-2026)</p>
@@ -843,7 +1104,41 @@
             renderClosestCalls((fullData.winnable_votes || []).filter(v => (v.dem_yes || 0) <= 10));
         }
 
-        function renderTableRows(villains) {
+        /* Roster (Nov 2026): class-based rows. Colors/typography live in #rv-roster-styles. */
+function rvDisplayName(name) {            // "Donald, Payne" -> "Donald Payne" (display only)
+    return String(name == null ? '' : name).replace(/^([^,]+),\s*(.+)$/, '$1 $2');
+}
+function rvTagPills(v) {
+    const t = v.tags || [];
+    return (t.includes('over_70') ? '<span class="rv-pill rv-pill-age rv-has-tip" tabindex="0" data-tip-head="Age 70 or older" data-tip-body="Member is 70 or older.">70+</span>' : '')
+         + (t.includes('retired') ? '<span class="rv-pill rv-pill-retired rv-has-tip" tabindex="0" data-tip-head="No longer in Congress" data-tip-body="Has left Congress. Their record is kept for the Congresses they served.">Retired</span>' : '')
+         + rvCaucusPillsRoster(v);
+}
+function renderTableRows(villains) {
+    return villains.map(v => {
+        const pattern = v.pattern;
+        const tier = RV_TIERS[rvTier(pattern)];
+        const nm = rvEsc(v.name);
+        return `
+            <tr>
+                <td class="rv-member">
+                    <button type="button" class="rv-member-btn" data-name="${nm}" onclick="showMemberPoster(this.dataset.name)">${rvEsc(rvDisplayName(v.name))}</button>
+                    <div class="rv-tags">${rvTagPills(v)}</div>
+                    <!-- DONOR_BADGE_ROSTER disabled until full data verified -->
+                </td>
+                <td>${rvEsc(v.state)}</td>
+                <td class="rv-age">${rvEsc(v.age || '')}</td>
+                <td><button type="button" class="clickable rv-num rv-num-decisive" title="Votes Dems could have blocked" data-name="${nm}" onclick="showBetrayals(this.dataset.name, 'decisive')">${v.decisive_betrayals || 0}</button></td>
+                <td><button type="button" class="clickable rv-num rv-num-absent" data-name="${nm}" onclick="showBetrayals(this.dataset.name, 'absent')">${v.absent || 0}</button></td>
+                <td><button type="button" class="clickable rv-num rv-num-anti" data-name="${nm}" onclick="showAntiDemVotes(this.dataset.name)">${v.voted_against_dems || 0}</button></td>
+                <td><span class="badge ${tier ? tier.badge : 'badge-info'}">${rvEsc(tier ? tier.label : pattern)}</span></td>
+            </tr>`;
+    }).join('');
+}
+
+
+/* OLD renderTableRows (retired Nov 2026):
+function renderTableRows(villains) {
             return villains.map(v => {
                 const pattern = v.pattern;
                 const antiDem = v.voted_against_dems || 0;
@@ -856,6 +1151,7 @@
                                 <div style="display:flex; gap:4px; flex-wrap:wrap;">
                                     ${(v.tags||[]).includes('over_70') ? '<span style="font-size:0.65rem;background:#5a2d00;color:#ffaa44;border:1px solid #ffaa44;border-radius:3px;padding:1px 5px;">🦴 70+</span>' : ''}
                                     ${(v.tags||[]).includes('retired') ? '<span style="font-size:0.65rem;background:#1a1a2e;color:#8888aa;border:1px solid #8888aa;border-radius:3px;padding:1px 5px;">🏛️ Retired</span>' : ''}
+                                    ${rvCaucusPillsRoster(v)}
                                     <!-- DONOR_BADGE_ROSTER disabled until full data verified
                                     ${v.top_donors && v.top_donors[0] ? '<span style="font-size:0.65rem;background:#0d1f0d;color:#4a9;border:1px solid #4a9;border-radius:3px;padding:1px 5px;">💰 ' + getShortDonorName(v.top_donors[0].name) + '</span>' : ''}
                                     -->
@@ -879,22 +1175,219 @@
                             <button class="clickable" style="color:#4682b4;background:none;border:none;padding:4px;font-family:inherit;font-size:inherit;cursor:pointer;font-weight:bold;" onclick="showAntiDemVotes('${escapeHtml(v.name)}')">${antiDem}</button>
                         </td>
                         <td><span class="badge ${
-                            pattern === 'Super Villain' ? 'badge-danger' :
-                            pattern === 'Strategic Rotator' ? 'badge-warning' :
-                            pattern === 'Rarely Rotates' || pattern === 'Rare' ? 'badge-info' :
-                            pattern === 'Limited Record' ? 'badge-limited' : 'badge-info'
+                            RV_TIERS[rvTier(pattern)] ? RV_TIERS[rvTier(pattern)].badge : 'badge-info'
                         }">${
-                            pattern === 'Super Villain' ? 'Super Villain' :
-                            pattern === 'Strategic Rotator' ? 'Strategic Rotator' :
-                            pattern === 'Rarely Rotates' || pattern === 'Rare' ? 'Rarely Rotates' :
-                            pattern === 'Limited Record' ? 'Limited Record' : pattern
+                            RV_TIERS[rvTier(pattern)] ? RV_TIERS[rvTier(pattern)].label : pattern
                         }</span></td>
                     </tr>
                 `;
             }).join('');
         }
+*/
 
-        function sortTable(column) {
+        /* Sort + filter share one pipeline so neither wipes the other. */
+let rvSortActive = false;   // the default order stays as the data file gives it until a header is clicked
+
+function rvCompare(column, dir) {
+    return (a, b) => {
+        let aVal, bVal;
+        if (column === 'pattern') {
+            aVal = RV_TIERS[rvTier(a.pattern)] ? RV_TIERS[rvTier(a.pattern)].rank : 0;
+            bVal = RV_TIERS[rvTier(b.pattern)] ? RV_TIERS[rvTier(b.pattern)].rank : 0;
+        } else if (column === 'name' || column === 'state') {
+            aVal = (a[column] || '').toLowerCase();
+            bVal = (b[column] || '').toLowerCase();
+        } else {
+            aVal = a[column] || 0;
+            bVal = b[column] || 0;
+        }
+        if (column === 'age') {      // retired/missing ages always sink to the bottom
+            const aRet = (a.tags || []).includes('retired'), bRet = (b.tags || []).includes('retired');
+            if (aRet && !bRet) return 1;
+            if (!aRet && bRet) return -1;
+            if (!a[column] && b[column]) return 1;
+            if (a[column] && !b[column]) return -1;
+        }
+        const cmp = aVal > bVal ? 1 : aVal < bVal ? -1 : 0;
+        return dir === 'asc' ? cmp : -cmp;
+    };
+}
+
+function rvRosterList() {
+    const box = document.getElementById('searchBox'), sel = document.getElementById('stateFilter');
+    const q = box ? box.value.trim().toLowerCase() : '';
+    const st = sel ? sel.value : 'all';
+    let list = enrichedVillains;
+    if (q) list = list.filter(v => (v.name || '').toLowerCase().includes(q) || rvDisplayName(v.name).toLowerCase().includes(q) || (v.state || '').toLowerCase().includes(q));
+    if (st !== 'all') list = list.filter(v => v.state === st);
+    /* before the Filters panel: a single "otherFilter" select was applied here */
+    rvActiveFilterTests().forEach(t => { list = list.filter(t); });    // every menu and checkbox must match (AND)
+    if (rvSortActive) list = [...list].sort(rvCompare(currentSort.column, currentSort.direction));
+    return list;
+}
+
+/* ---- Roster FILTERS panel (Nov 30 2026): one menu per group + checkboxes, all combined with AND. Each test reuses the pill thresholds,
+   so a member is under a filter exactly when they show that pill. Counts in the menus come from the data. ---- */
+function rvServedSet(v) {            // Congresses in which the member has at least one recorded vote in our data (cached on the member)
+    if (v._served) return v._served;
+    const s = new Set();
+    ['voted_yes', 'decisive_votes', 'was_absent', 'anti_dem_votes'].forEach(k => (Array.isArray(v[k]) ? v[k] : []).forEach(x => {
+        const m = x && typeof x.vote_id === 'string' ? x.vote_id.match(/-(\d+)$/) : null;
+        if (m) s.add(Number(m[1]));
+    }));
+    Object.defineProperty(v, '_served', { value: s, enumerable: false });
+    return s;
+}
+const rvYrs = v => (Number.isFinite(v.years_in_congress) ? v.years_in_congress : null);
+let _rvFilterSelects = null;
+function rvFilterSelects() { return _rvFilterSelects || (_rvFilterSelects = [
+    { id: 'fChamber', label: 'Chamber', options: [
+        ['house',  'House',  v => String(v.chamber || '').toLowerCase() === 'house'],
+        ['senate', 'Senate', v => String(v.chamber || '').toLowerCase() === 'senate'] ] },
+    { id: 'fTier', label: 'Tier', options: [
+        ['rv', 'Rotating Villain',  v => rvTier(v.pattern) === 'Rotating Villain'],
+        ['sr', 'Strategic Rotator', v => rvTier(v.pattern) === 'Strategic Rotator'],
+        ['rr', 'Rarely Rotates',    v => rvTier(v.pattern) === 'Rarely Rotates'],
+        ['lr', 'Limited Record',    v => rvTier(v.pattern) === 'Limited Record'] ] },
+    { id: 'fCaucus', label: 'Caucus', options: [
+        ['blue_dog',        'Blue Dog',        v => rvHasCaucus(v, 'blue_dog')],
+        ['problem_solvers', 'Problem Solvers', v => rvHasCaucus(v, 'problem_solvers')],
+        ['cpc',             'Progressive',     v => rvHasCaucus(v, 'cpc')],
+        ['cbc',             'Black Caucus',    v => rvHasCaucus(v, 'cbc')],
+        ['chc',             'Hispanic Caucus', v => rvHasCaucus(v, 'chc')] ] },
+    { id: 'fAipac', label: 'AIPAC money', options: [
+        ['took',    'AIPAC PAC money',    v => !!(v.aipac && Number.isFinite(v.aipac.support) && v.aipac.support >= RV_AIPAC_MIN)],
+        ['bundled', 'AIPAC-bundled only', v => !!(v.aipac && Number.isFinite(v.aipac.support) && v.aipac.support < RV_AIPAC_MIN && v.aipac.bundled >= RV_AIPAC_MIN)],
+        ['none',    'No AIPAC PAC money', v => !!(v.aipac && Number.isFinite(v.aipac.support) && Array.isArray(v.aipac.cycles) && v.aipac.cycles.length && v.aipac.support < RV_AIPAC_MIN && !(v.aipac.bundled >= RV_AIPAC_MIN))] ] },
+    { id: 'fServed', label: 'Served in', options: [111, 115, 116, 117, 118, 119].map(c =>
+        [String(c), rvOrdinal(c) + ' Congress', v => rvServedSet(v).has(c)]) },
+    { id: 'fTenure', label: 'Years in Congress', options: [
+        ['20', '20 or more',  v => rvYrs(v) !== null && rvYrs(v) >= 20],
+        ['10', '10 to 19',    v => rvYrs(v) !== null && rvYrs(v) >= 10 && rvYrs(v) < 20],
+        ['0',  'Under 10',    v => rvYrs(v) !== null && rvYrs(v) < 10] ] },
+    { id: 'fStatus', label: 'Status', options: [
+        ['current', 'Still in Congress', v => !(v.tags || []).includes('retired')],
+        ['retired', 'Retired',           v => (v.tags || []).includes('retired')] ] }
+]); }
+let _rvFilterChecks = null;
+function rvFilterChecks() { return _rvFilterChecks || (_rvFilterChecks = [
+    { id: 'cPac',     label: Math.round(RV_PAC_MIN_SHARE * 100) + '%+ PAC money', test: v => !!(v.fec && Number.isFinite(v.fec.pac_share) && v.fec.pac_share >= RV_PAC_MIN_SHARE) },
+    { id: 'cLeader',  label: 'Committee leaders', test: v => (Array.isArray(v.committees) ? v.committees : []).some(c => c && c.title && c.title !== 'Member' && c.title !== 'Ex Officio') },
+    { id: 'cConserv', label: 'Top ' + RV_IDEOLOGY_TOP_N + ' most conservative', test: v => !!(v.ideology && Number.isInteger(v.ideology.rank) && v.ideology.rank >= 1 && v.ideology.rank <= RV_IDEOLOGY_TOP_N) },
+    { id: 'cAge70',   label: 'Age 70+', test: v => (v.tags || []).includes('over_70') }
+]); }
+function rvFilterPanelHTML(list) {
+    const sels = rvFilterSelects().map(f => '<div class="rv-fgroup"><label for="' + f.id + '">' + rvEsc(f.label) + '</label>'
+        + '<select id="' + f.id + '" onchange="filterTable()"><option value="all">Any</option>'
+        + f.options.map(o => '<option value="' + rvEsc(o[0]) + '">' + rvEsc(o[1]) + ' (' + list.filter(o[2]).length + ')</option>').join('')
+        + '</select></div>').join('');
+    const checks = rvFilterChecks().map(c => '<label class="rv-fcheck"><input type="checkbox" id="' + c.id + '" onchange="filterTable()"> '
+        + rvEsc(c.label) + ' <span class="rv-fcount">(' + list.filter(c.test).length + ')</span></label>').join('');
+    return '<details class="rv-filters" id="rvFilters"><summary id="rvFilterSummary">Filters</summary>'
+        + '<div class="rv-filter-grid">' + sels + '</div>'
+        + '<fieldset class="rv-filter-checks"><legend>Only show members who are&hellip;</legend>' + checks + '</fieldset>'
+        + '<button type="button" class="rv-btn-sm" onclick="rvClearRoster()">Clear all filters</button></details>';
+}
+function rvActiveFilterTests() {     // [test functions] for every menu not on "Any" and every ticked checkbox
+    const tests = [];
+    rvFilterSelects().forEach(f => {
+        const el = document.getElementById(f.id);
+        const o = el && el.value !== 'all' ? f.options.find(x => x[0] === el.value) : null;
+        if (o) tests.push(o[2]);
+    });
+    rvFilterChecks().forEach(c => { const el = document.getElementById(c.id); if (el && el.checked) tests.push(c.test); });
+    return tests;
+}
+
+/* ---- (superseded Nov 30 2026 by the Filters panel above; kept for reference, no longer used) "Other" roster filter. One dropdown for every badge group. Each test reuses the same thresholds as the pills,
+   so a member appears under a filter exactly when they show that pill. Counts in the labels are computed from the data. ---- */
+function rvOtherFiltersLazy() { return [
+    { group: 'Tier', items: [
+        { id: 'tier-rv', label: 'Rotating Villain',  test: v => rvTier(v.pattern) === 'Rotating Villain' },
+        { id: 'tier-sr', label: 'Strategic Rotator', test: v => rvTier(v.pattern) === 'Strategic Rotator' },
+        { id: 'tier-rr', label: 'Rarely Rotates',    test: v => rvTier(v.pattern) === 'Rarely Rotates' },
+        { id: 'tier-lr', label: 'Limited Record',    test: v => rvTier(v.pattern) === 'Limited Record' } ] },
+    { group: 'Caucus', items: [
+        { id: 'cau-blue_dog',        label: 'Blue Dog',        test: v => rvHasCaucus(v, 'blue_dog') },
+        { id: 'cau-problem_solvers', label: 'Problem Solvers', test: v => rvHasCaucus(v, 'problem_solvers') },
+        { id: 'cau-cpc',             label: 'Progressive',     test: v => rvHasCaucus(v, 'cpc') },
+        { id: 'cau-cbc',             label: 'Black Caucus',    test: v => rvHasCaucus(v, 'cbc') },
+        { id: 'cau-chc',             label: 'Hispanic Caucus', test: v => rvHasCaucus(v, 'chc') } ] },
+    { group: 'Money (FEC)', items: [
+        { id: 'mon-aipac',   label: 'AIPAC PAC money',              test: v => !!(v.aipac && Number.isFinite(v.aipac.support) && v.aipac.support >= RV_AIPAC_MIN) },
+        { id: 'mon-bundled', label: 'AIPAC-bundled only',           test: v => !!(v.aipac && Number.isFinite(v.aipac.support) && v.aipac.support < RV_AIPAC_MIN && v.aipac.bundled >= RV_AIPAC_MIN) },
+        { id: 'mon-noaipac', label: 'No AIPAC PAC money',           test: v => !!(v.aipac && Number.isFinite(v.aipac.support) && Array.isArray(v.aipac.cycles) && v.aipac.cycles.length && v.aipac.support < RV_AIPAC_MIN && !(v.aipac.bundled >= RV_AIPAC_MIN)) },
+        { id: 'mon-pac',     label: Math.round(RV_PAC_MIN_SHARE * 100) + '%+ PAC money', test: v => !!(v.fec && Number.isFinite(v.fec.pac_share) && v.fec.pac_share >= RV_PAC_MIN_SHARE) } ] },
+    { group: 'Record & role', items: [
+        { id: 'rec-conservative', label: 'Top ' + RV_IDEOLOGY_TOP_N + ' most conservative (any Congress)', test: v => !!(v.ideology && Number.isInteger(v.ideology.rank) && v.ideology.rank >= 1 && v.ideology.rank <= RV_IDEOLOGY_TOP_N) },
+        { id: 'rec-leader', label: 'Committee leaders', test: v => (Array.isArray(v.committees) ? v.committees : []).some(c => c && c.title && c.title !== 'Member' && c.title !== 'Ex Officio') } ] },
+    { group: 'Status', items: [
+        { id: 'sta-current', label: 'Still in Congress', test: v => !(v.tags || []).includes('retired') },
+        { id: 'sta-retired', label: 'Retired',           test: v => (v.tags || []).includes('retired') },
+        { id: 'sta-70',      label: 'Age 70+',           test: v => (v.tags || []).includes('over_70') } ] }
+]; }
+function rvHasCaucus(v, id) { return rvCaucusList(v).some(c => c.id === id); }
+function rvOtherFilterById(id) {
+    for (const g of rvOtherFiltersLazy()) { const f = g.items.find(i => i.id === id); if (f) return f; }
+    return null;
+}
+function rvOtherOptionsHTML(list) {
+    return rvOtherFiltersLazy().map(g => '<optgroup label="' + rvEsc(g.group) + '">'
+        + g.items.map(i => '<option value="' + i.id + '">' + rvEsc(i.label) + ' (' + list.filter(i.test).length + ')</option>').join('')
+        + '</optgroup>').join('');
+}
+
+function rvUpdateSortIndicators() {
+    document.querySelectorAll('#mainTable th[data-sort]').forEach(th => {
+        const on = rvSortActive && th.dataset.sort === currentSort.column;
+        th.setAttribute('aria-sort', on ? (currentSort.direction === 'asc' ? 'ascending' : 'descending') : 'none');
+    });
+}
+
+function rvRenderRoster() {
+    const body = document.getElementById('tableBody');
+    if (!body) return;
+    const list = rvRosterList();
+    const fsum = document.getElementById('rvFilterSummary');
+    if (fsum) { const n = rvActiveFilterTests().length; fsum.textContent = n ? 'Filters (' + n + ' on)' : 'Filters'; }
+    const cnt = document.getElementById('rvRosterCount');
+    if (cnt) cnt.textContent = list.length === enrichedVillains.length ? '' : 'Showing ' + list.length + ' of ' + enrichedVillains.length + ' members';
+    body.innerHTML = list.length
+        ? renderTableRows(list)
+        : '<tr><td colspan="7" class="rv-empty">No members match your search or filters.<button type="button" class="rv-btn-sm" onclick="rvClearRoster()">Clear search and filters</button></td></tr>';
+    rvUpdateSortIndicators();
+}
+
+function rvClearRoster() {
+    const box = document.getElementById('searchBox'), sel = document.getElementById('stateFilter'), oth = document.getElementById('otherFilter');
+    if (box) box.value = '';
+    if (sel) sel.value = 'all';
+    if (oth) oth.value = 'all';
+    rvFilterSelects().forEach(f => { const el = document.getElementById(f.id); if (el) el.value = 'all'; });
+    rvFilterChecks().forEach(c => { const el = document.getElementById(c.id); if (el) el.checked = false; });
+    rvRenderRoster();
+}
+
+function rvThKey(e, column) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortTable(column); }
+}
+
+function sortTable(column) {
+    if (rvSortActive && currentSort.column === column) {
+        currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+    } else {
+        currentSort.column = column;
+        currentSort.direction = 'desc';
+    }
+    rvSortActive = true;
+    rvRenderRoster();
+}
+
+function filterTable() { rvRenderRoster(); }
+
+
+/* OLD sortTable/filterTable (retired Nov 2026):
+function sortTable(column) {
             if (currentSort.column === column) {
                 currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
             } else {
@@ -906,9 +1399,8 @@
                 let aVal, bVal;
                 
                 if (column === 'pattern') {
-                    const priority = {'Super Villain': 3, 'Strategic Rotator': 2, 'Rarely Rotates': 1};
-                    aVal = priority[a.pattern] || 0;
-                    bVal = priority[b.pattern] || 0;
+                    aVal = RV_TIERS[rvTier(a.pattern)] ? RV_TIERS[rvTier(a.pattern)].rank : 0;
+                    bVal = RV_TIERS[rvTier(b.pattern)] ? RV_TIERS[rvTier(b.pattern)].rank : 0;
                 } else if (column === 'name' || column === 'state') {
                     aVal = (a[column] || '').toLowerCase();
                     bVal = (b[column] || '').toLowerCase();
@@ -956,6 +1448,7 @@
             
             document.getElementById('tableBody').innerHTML = renderTableRows(filtered);
         }
+*/
 
         function getShortDonorName(name) {
     if (!name) return '';
@@ -1041,11 +1534,11 @@ function escapeHtml(text) {
             if (!member) return;
             
             const votes = type === 'voted_yes' ? (member.voted_yes || []) : type === 'decisive' ? (member.decisive_votes || []) : (member.was_absent || []);
-            const actionLabel = type === 'voted_yes' ? 'Voted with GOP' : type === 'decisive' ? '🎯 Decisive Betrayal' : 'Was Absent';
+            const actionLabel = type === 'voted_yes' ? 'Voted with GOP' : type === 'decisive' ? 'Decisive Betrayal' : 'Was Absent';
             const actionColor = type === 'voted_yes' ? '#b22222' : type === 'decisive' ? '#ff6b35' : '#d4af37';
             
             document.getElementById('modalTitle').innerHTML = 
-                `${memberName} — ${actionLabel} (${votes.length} times)`;
+                `${rvEsc(rvDisplayName(memberName))} — ${actionLabel} (${votes.length} times)`;
             
             let modalContent = '';
             
@@ -1132,7 +1625,88 @@ function escapeHtml(text) {
             document.getElementById('betrayalModal').classList.add('show');
         }
 
-        function renderClosestCalls(closestCalls) {
+        /* ---- Closest Calls (Nov 2026 rebuild) ---- */
+const RV_CC_STEP = 10;     // cards added per click
+const RV_CC_INLINE = 8;    // betrayer names shown before the "+N more" expander
+let rvCCList = [], rvCCShown = RV_CC_STEP, rvCCExcluded = { failed: 0, noResult: 0 };
+
+/* A vote counts as "passed" only if its recorded result says so. Counts alone are not enough:
+   Senate amendments and veto overrides can have yes > no and still fail. */
+function rvVotePassed(result) {
+    const r = String(result || '');
+    return /\b(passed|agreed to|confirmed|adopted)\b/i.test(r) && !/\b(rejected|defeated|failed|not agreed)\b/i.test(r);
+}
+
+function rvCCCard(vote) {
+    const match = String(vote.vote_id || '').match(/([hs])(\d+)-(\d+)/);
+    if (!match) return '';
+    const chamber = match[1] === 'h' ? 'House' : 'Senate';
+    const rollcall = match[2].padStart(4, '0');
+    const congress = match[3];
+    const voteviewUrl = vote.voteview_url || `https://voteview.com/rollcall/R${match[1].toUpperCase()}${congress}${rollcall}`;
+    const title = vote.vote_title || vote.description || String(vote.vote_id).toUpperCase();
+    const d = vote.vote_date ? new Date(vote.vote_date) : null;
+    const date = d && !isNaN(d) ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) : '';
+    const margin = Number(vote.margin) || 0;
+    const tone = margin <= 2 ? 'hot' : margin <= 5 ? 'warm' : 'cool';
+    const yes = vote.dem_betrayers || [], abs = vote.dem_absent || [];
+    const tags = yes.map(b => `<span class="betrayer-tag">${rvEsc(b.name)} &middot; Voted YES</span>`)
+        .concat(abs.map(b => `<span class="betrayer-tag absent">${rvEsc(b.name)} &middot; Absent</span>`));
+    const shown = tags.slice(0, RV_CC_INLINE).join('');
+    const rest = tags.slice(RV_CC_INLINE);
+    const more = rest.length
+        ? `<details class="rv-cc-more"><summary>+${rest.length} more</summary>${rest.join('')}</details>` : '';
+    const showDesc = vote.description && vote.description !== vote.vote_id && vote.description !== title;
+    return `
+        <article class="rv-cc">
+            <div class="rv-cc-margin ${tone}"><div class="rv-cc-by">Decided by</div><div class="rv-cc-n">${margin}</div><div class="rv-cc-v">vote${margin !== 1 ? 's' : ''}</div></div>
+            <div class="rv-cc-body">
+                <h3 class="rv-cc-title">${rvEsc(title)}${vote.bill_number ? ` <span class="rv-cc-bill">${rvEsc(vote.bill_number)}</span>` : ''}</h3>
+                <div class="rv-cc-meta">
+                    ${date ? `<span>${rvEsc(date)}</span>` : ''}
+                    <span>${chamber} &middot; Congress ${rvEsc(congress)}</span>
+                    <span class="rv-cc-result">${rvEsc(vote.vote_result)}</span>
+                </div>
+                <div class="rv-cc-count">${rvNum(vote.total_yes)}&ndash;${rvNum(vote.total_no)} &middot; ${rvNum(vote.dem_yes)} Dem${vote.dem_yes !== 1 ? 's' : ''} voted YES</div>
+                ${showDesc ? `<p class="rv-cc-desc">${rvEsc(vote.description)}</p>` : ''}
+                <div class="rv-cc-who"><div class="rv-cc-whoh">The Betrayers</div>${shown}${more}</div>
+                <a class="rv-cc-link" href="${rvEsc(voteviewUrl)}" target="_blank" rel="noopener">View on VoteView &rarr;</a>
+            </div>
+        </article>`;
+}
+
+function rvCCDraw() {
+    const host = document.getElementById('closestCalls');
+    if (!host) return;
+    const cards = rvCCList.slice(0, rvCCShown).map(rvCCCard).filter(Boolean).join('');
+    const left = Math.max(0, rvCCList.length - rvCCShown);
+    host.innerHTML = cards
+        ? cards + (left ? `<button type="button" class="rv-cc-btn" onclick="rvCCMore()">Show ${Math.min(RV_CC_STEP, left)} more (${left} left)</button>` : '')
+        : '<p style="text-align:center; padding:40px;">No closest calls data available.</p>';
+    const note = document.getElementById('closestCallsNote');
+    if (note) {
+        const ex = rvCCExcluded;
+        note.textContent = `Showing ${Math.min(rvCCShown, rvCCList.length)} of ${rvCCList.length} votes that passed. Left out: ${ex.failed} close votes that failed` +
+            (ex.noResult ? ` and ${ex.noResult} with no recorded result` : '') + '.';
+    }
+}
+function rvCCMore() { rvCCShown += RV_CC_STEP; rvCCDraw(); }
+
+function renderClosestCalls(closestCalls) {
+    const all = Array.isArray(closestCalls) ? closestCalls : [];
+    const passed = all.filter(v => rvVotePassed(v.vote_result));
+    rvCCExcluded = {
+        noResult: all.filter(v => !v.vote_result).length,
+        failed: all.filter(v => v.vote_result && !rvVotePassed(v.vote_result)).length
+    };
+    // tightest margins first; newest first among ties
+    rvCCList = passed.slice().sort((x, y) => (Number(x.margin) - Number(y.margin)) || String(y.vote_date || '').localeCompare(String(x.vote_date || '')));
+    rvCCShown = RV_CC_STEP;
+    rvCCDraw();
+}
+
+/* OLD renderClosestCalls (dark card, "Lost by N", all 100, duplicate link, stray </div>), retired Nov 2026:
+function renderClosestCalls(closestCalls) {
             const html = closestCalls.slice(0, 100).map(vote => {
                 const votedYes = vote.dem_betrayers || [];
                 const absent = vote.dem_absent || [];
@@ -1163,7 +1737,7 @@ function escapeHtml(text) {
                                 </div>
                             </div>
                             <div style="display:flex; gap:15px; font-size:0.8rem; color:#666; margin-bottom:8px;">
-                                ${date ? `<span>📅 ${date}</span>` : ''}
+                                ${date ? `<span>${date}</span>` : ''}
                                 <span>🏛 ${chamber} · Congress ${congress}</span>
                                 ${result ? `<span style="color:${result.includes('Pass') || result.includes('Agreed') || result.includes('Confirmed') ? '#4a9' : '#c66'};">● ${result}</span>` : ''}
                                 <a href="${voteviewUrl}" target="_blank" style="color:#4682b4; text-decoration:none; margin-left:auto;">View on VoteView →</a>
@@ -1205,6 +1779,7 @@ function escapeHtml(text) {
             
             document.getElementById('closestCalls').innerHTML = html || '<p style="text-align: center; padding: 40px; color: #888;">No closest calls data available.</p>';
         }
+*/
 
         function closeModal() {
             document.getElementById('betrayalModal').classList.remove('show');
@@ -1222,20 +1797,159 @@ function escapeHtml(text) {
     </script>
 
 <!-- WANTED POSTER MODAL -->
-<div id="posterModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:9999; overflow-y:auto; padding:20px;">
+<div id="posterModal" role="dialog" aria-modal="true" aria-label="Member card" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:9999; overflow-y:auto; padding:20px;">
     <div id="posterInner" style="max-width:600px; margin:40px auto; position:relative;">
-        <button onclick="closePoster()" style="position:absolute; top:-35px; right:0; background:none; border:none; color:#d4af37; font-size:1.5rem; cursor:pointer; font-family:'JetBrains Mono',monospace;">✕ CLOSE</button>
+        <button onclick="closePoster()" style="position:absolute; top:-35px; right:0; background:none; border:none; color:#d4af37; font-size:1.5rem; cursor:pointer; font-family:'JetBrains Mono',monospace;">CLOSE</button>
         <div id="posterContent"></div>
         <div style="margin-top:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button onclick="copyPosterText()" style="background:#1a1a1a; border:2px solid #d4af37; color:#d4af37; padding:12px 25px; font-family:'Bebas Neue',sans-serif; font-size:1rem; cursor:pointer; letter-spacing:1px;">📋 COPY TEXT</button>
-            <button onclick="showPosterDonors()" id="posterDonorBtn" style="display:none;">💰 TOP DONORS</button>
-            <button onclick="copyPosterImage()" style="background:#1a1a1a; border:2px solid #b22222; color:#ff6b6b; padding:12px 25px; font-family:'Bebas Neue',sans-serif; font-size:1rem; cursor:pointer; letter-spacing:1px;">🖼 COPY CARD IMAGE</button>
+            <!-- before Nov 30 2026 (label text changed the button width; no feedback on Copy Text):
+            <button onclick="copyPosterText()" style="background:#1a1a1a; border:2px solid #d4af37; color:#d4af37; padding:12px 25px; font-family:'Bebas Neue',sans-serif; font-size:1rem; cursor:pointer; letter-spacing:1px;">COPY TEXT</button>
+            -->
+            <button type="button" class="rv-copybtn" onclick="copyPosterText(this)" style="background:#1a1a1a; border:2px solid #d4af37; color:#d4af37; padding:12px 25px; font-family:'Bebas Neue',sans-serif; font-size:1rem; cursor:pointer; letter-spacing:1px;"><span class="rv-copywrap"><span class="rv-copylbl" role="status" aria-live="polite">COPY TEXT</span><span class="rv-copyghost" aria-hidden="true">COPY TEXT</span><span class="rv-copyghost" aria-hidden="true">COPIED</span><span class="rv-copyghost" aria-hidden="true">COPY FAILED</span></span></button>
+            <button onclick="showPosterDonors()" id="posterDonorBtn" style="display:none;">TOP DONORS</button>
+            <!-- before Nov 30 2026 (label text changed the button width):
+            <button onclick="copyPosterImage()" style="background:#1a1a1a; border:2px solid #b22222; color:#ff6b6b; padding:12px 25px; font-family:'Bebas Neue',sans-serif; font-size:1rem; cursor:pointer; letter-spacing:1px;">COPY CARD IMAGE</button>
+            -->
+            <button type="button" class="rv-copybtn" onclick="copyPosterImage(this)" style="background:#1a1a1a; border:2px solid #b22222; color:#ff6b6b; padding:12px 25px; font-family:'Bebas Neue',sans-serif; font-size:1rem; cursor:pointer; letter-spacing:1px;"><span class="rv-copywrap"><span class="rv-copylbl" role="status" aria-live="polite">COPY CARD IMAGE</span><span class="rv-copyghost" aria-hidden="true">COPY CARD IMAGE</span><span class="rv-copyghost" aria-hidden="true">CAPTURING...</span><span class="rv-copyghost" aria-hidden="true">IMAGE COPIED</span><span class="rv-copyghost" aria-hidden="true">IMAGE SAVED</span><span class="rv-copyghost" aria-hidden="true">FAILED</span></span></button>
             <button onclick="closePoster()" style="background:#1a1a1a; border:2px solid #555; color:#888; padding:12px 25px; font-family:'Bebas Neue',sans-serif; font-size:1rem; cursor:pointer;">CLOSE</button>
         </div>
     </div>
 </div>
 
-<style id="rv-card-styles">
+<style id="rv-copybtn-styles">
+/* Copy buttons in the member card modal (Nov 30 2026): the button keeps one size while its label changes. */
+.rv-copywrap { display: inline-grid; justify-items: center; align-items: center; }
+.rv-copywrap > span { grid-area: 1 / 1; white-space: nowrap; }
+.rv-copywrap > .rv-copyghost { visibility: hidden; pointer-events: none; }
+</style>
+
+<style id="rv-a11y-styles">
+/* Focus + touch targets (Nov 2026) */
+a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible, th[data-sort]:focus-visible {
+    outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.modal-header .close:focus-visible, #posterInner > button:focus-visible { outline-color: var(--marigold); }
+.close { cursor: pointer; }
+@media (max-width: 768px) {
+    .rv-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+    .close { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .rv-cc-more summary { min-height: 44px; display: inline-flex; align-items: center; }
+    #posterInner > div > button { min-height: 44px; }
+}
+</style>
+<style id="rv-roster-styles">
+/* Roster (New Look): shared pills, number colors, sort indicators, empty state. */
+.rv-pill { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px; background: var(--mist); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: .72rem; line-height: 1.5; white-space: nowrap; }
+.rv-pill-age { background: var(--marigold); }
+.rv-key { border: var(--bw) solid var(--ink); border-radius: 16px; background: var(--white); padding: 14px 18px 12px; margin: 0 0 22px; }
+.rv-key-title { font-family: var(--font-display); font-weight: 800; font-size: .78rem; letter-spacing: .12em; margin-bottom: 10px; }
+.rv-key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px 22px; }
+.rv-key-item { display: flex; align-items: flex-start; gap: 10px; }
+.rv-key-item .rv-pill { flex: 0 0 auto; }
+.rv-key-text { font-size: .82rem; line-height: 1.4; color: var(--slate); }
+.rv-has-tip { cursor: help; }
+.rv-has-tip:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+#rvPillTip { position: fixed; z-index: 100000; max-width: 300px; background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink);
+  border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); padding: 10px 14px 11px; pointer-events: none; opacity: 0; transform: translateY(4px);
+  transition: opacity .12s ease, transform .12s ease; font-family: var(--font-body); }
+#rvPillTip.on { opacity: 1; transform: none; }
+#rvPillTip .rv-tip-head { font-family: var(--font-display); font-weight: 800; font-size: .88rem; line-height: 1.3; margin-bottom: 4px; }
+#rvPillTip .rv-tip-body { font-size: .8rem; line-height: 1.45; color: var(--slate); }
+@media (prefers-reduced-motion: reduce) { #rvPillTip { transition: none; } }
+.rv-key-foot { margin-top: 10px; font-size: .75rem; color: var(--slate); }
+.rv-pill-retired { background: #E4E3EC; }
+.rv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.rv-member { vertical-align: top; padding-top: 10px; }
+.rv-member-btn { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--cobalt); text-decoration: underline dotted; text-underline-offset: 4px; }
+.rv-member-btn:hover { color: var(--ink); }
+.rv-age { font-family: var(--font-mono); font-weight: 500; font-size: .9rem; color: var(--slate); }
+.rv-num { background: none; border: 0; padding: 4px 6px; cursor: pointer; font-family: var(--font-mono); font-weight: 600; font-size: 1.05rem; text-decoration: underline dotted; text-underline-offset: 4px; }
+.rv-num-decisive { color: #C2321C; }
+.rv-num-absent { color: #8A5A00; }
+.rv-num-anti { color: var(--cobalt); }
+.rv-num:hover { color: var(--ink); }
+#mainTable th[data-sort] { user-select: none; }
+#mainTable th[data-sort]:focus-visible { outline: 3px solid var(--marigold); outline-offset: -3px; }
+#mainTable th .rv-sort::after { content: ''; }
+#mainTable th[aria-sort="ascending"] .rv-sort::after { content: " \25B2"; color: var(--marigold); }
+#mainTable th[aria-sort="descending"] .rv-sort::after { content: " \25BC"; color: var(--marigold); }
+.rv-empty { text-align: center; padding: 40px 16px !important; font-family: var(--font-body); color: var(--slate); }
+.rv-btn-sm { display: block; margin: 14px auto 0; background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 999px; padding: 9px 20px; font-family: var(--font-display); font-weight: 800; font-size: .85rem; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+.rv-btn-sm:hover { background: var(--marigold); }
+@media (max-width: 768px) { .rv-num, .rv-member-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; } .rv-member-btn { min-width: 0; } }
+</style>
+<style id="rv-cc-styles">
+/* Closest Calls (New Look). Page-level, so CSS variables are fine here. */
+.rv-cc-note { margin: 0 0 18px; font-family: var(--font-mono); font-size: .78rem; color: var(--slate); }
+.rv-cc { display: flex; gap: 20px; align-items: stretch; background: var(--white); border: var(--bw) solid var(--ink); border-radius: var(--r-card); padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.rv-cc-margin { flex: 0 0 112px; border: var(--bw) solid var(--ink); border-radius: var(--r-tile); text-align: center; padding: 12px 6px; display: flex; flex-direction: column; justify-content: center; color: var(--ink); }
+.rv-cc-margin.hot { background: var(--coral); }
+.rv-cc-margin.warm { background: var(--marigold); }
+.rv-cc-margin.cool { background: var(--mist); }
+.rv-cc-by { font-family: var(--font-display); font-weight: 800; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.rv-cc-n { font-family: var(--font-mono); font-weight: 600; font-size: 2.8rem; line-height: 1.05; }
+.rv-cc-v { font-family: var(--font-display); font-weight: 700; font-size: .85rem; }
+.rv-cc-body { flex: 1; min-width: 0; }
+.rv-cc-title { margin: 0 0 6px; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
+.rv-cc-bill { display: inline-block; margin-left: 6px; vertical-align: middle; border: 2px solid var(--ink); border-radius: 999px; padding: 0 9px; background: var(--mist); font-family: var(--font-mono); font-weight: 600; font-size: .72rem; }
+.rv-cc-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-family: var(--font-mono); font-size: .78rem; color: var(--slate); margin-bottom: 8px; }
+.rv-cc-result { border: 2px solid var(--ink); border-radius: 999px; padding: 0 10px; background: #C9F2EC; color: var(--ink); font-weight: 600; }
+.rv-cc-count { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 12px; background: var(--white); font-family: var(--font-mono); font-weight: 600; font-size: .8rem; color: var(--ink); margin-bottom: 8px; }
+.rv-cc-desc { margin: 4px 0 10px; color: var(--slate); line-height: 1.5; }
+.rv-cc-who { margin-top: 10px; padding-top: 12px; border-top: 2px solid var(--line); }
+.rv-cc-whoh { font-family: var(--font-display); font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+.rv-cc-who .betrayer-tag { display: inline-block; margin: 0 6px 6px 0; padding: 3px 12px; font-size: .8rem; }
+.rv-cc-more summary { cursor: pointer; display: inline-block; font-family: var(--font-mono); font-size: .8rem; font-weight: 600; color: var(--cobalt); margin: 0 0 6px; }
+.rv-cc-more[open] summary { margin-bottom: 8px; }
+.rv-cc-link { display: inline-block; margin-top: 8px; font-family: var(--font-display); font-weight: 800; font-size: .9rem; color: var(--cobalt); text-decoration: none; }
+.rv-cc-link:hover { text-decoration: underline; }
+.rv-cc-btn { display: block; margin: 6px auto 0; background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 999px; padding: 13px 28px; font-family: var(--font-display); font-weight: 800; font-size: .95rem; cursor: pointer; box-shadow: 5px 5px 0 var(--ink); }
+.rv-cc-btn:hover { background: var(--marigold); }
+@media (max-width: 640px) { .rv-cc { flex-direction: column; padding: 14px; } .rv-cc-margin { flex: none; flex-direction: row; gap: 10px; align-items: baseline; justify-content: center; padding: 8px 10px; } .rv-cc-n { font-size: 1.8rem; } }
+</style>
+<style id="rv-card-styles-v3">
+/* Member card v3: light sticker look. Literal colors only (html2canvas). 600x750. */
+.rv3-card { position: relative; width: 600px; height: 750px; overflow: hidden; box-sizing: border-box; background: #FFF6D6;
+    border: 6px solid #15172A; border-radius: 30px; font-family: 'Instrument Sans', 'Space Grotesk', sans-serif; color: #15172A; }
+.rv3-card * { box-sizing: border-box; }
+.rv3-band { position: absolute; top: 0; left: 0; right: 0; height: 62px; border-bottom: 4px solid #15172A; display: flex; align-items: center; justify-content: space-between; padding: 0 24px;
+    font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; }
+.rv3-band span:last-child { font-family: 'Martian Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.rv3-photo { position: absolute; left: 24px; top: 92px; width: 230px; height: 250px; border: 5px solid #15172A; border-radius: 20px; background: #EDEAF8 center top / cover no-repeat; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 900; font-size: 84px; color: #4A4E69; }
+.rv3-stamp { position: absolute; left: 44px; top: 302px; width: 256px; height: 106px; border: 4px solid #15172A; border-radius: 14px; transform: rotate(-6deg); box-shadow: 5px 5px 0 #15172A;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font-family: 'Schibsted Grotesk', sans-serif; font-weight: 900; font-size: 36px; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; color: #15172A; z-index: 3; }
+.rv3-col { position: absolute; left: 272px; top: 86px; width: 292px; }
+.rv3-name { font-family: 'Schibsted Grotesk', sans-serif; font-weight: 900; font-size: 46px; line-height: 1; letter-spacing: -.03em; max-height: 98px; overflow: hidden; overflow-wrap: anywhere; color: #15172A; }
+.rv3-meta { margin-top: 12px; font-family: 'Martian Mono', monospace; font-weight: 600; font-size: 13px; color: #15172A; }
+.rv3-since { margin-top: 6px; font-family: 'Martian Mono', monospace; font-weight: 400; font-size: 11px; line-height: 1.5; color: #4A4E69; }
+.rv3-flags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.rv3-flag { border: 2px solid #15172A; border-radius: 999px; padding: 4px 12px; background: #EDEAF8; font-family: 'Martian Mono', monospace; font-weight: 600; font-size: 11px; }
+.rv3-flag.age { background: #FFC21A; }
+.rv3-flag.caucus { background: #EDEAF8; }
+.rv3-caus { position: absolute; left: 318px; top: 318px; width: 246px; display: flex; flex-wrap: wrap; gap: 6px; }
+.rv3-tab { position: absolute; left: 24px; top: 430px; border: 2.5px solid #15172A; border-radius: 999px; background: #15172A; color: #FFF6D6; padding: 4px 14px;
+    font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.rv3-tiles { position: absolute; left: 24px; top: 464px; width: 540px; display: flex; gap: 16px; }
+.rv3-tile { flex: 1; height: 112px; border: 4px solid #15172A; border-radius: 18px; padding: 12px 16px; box-shadow: 5px 5px 0 #15172A; }
+.rv3-tile.yes { background: #FFFFFF; }
+.rv3-tile.miss { background: #2F45E0; color: #FFFFFF; }
+.rv3-num { font-family: 'Martian Mono', monospace; font-weight: 600; font-size: 54px; line-height: 1.05; }
+.rv3-tile.yes .rv3-num { color: #F4573F; }
+.rv3-lbl { margin-top: 2px; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.rv3-cap { position: absolute; left: 24px; top: 590px; width: 540px; font-family: 'Martian Mono', monospace; font-size: 11px; color: #4A4E69; }
+.rv3-sec { position: absolute; left: 24px; top: 612px; width: 540px; display: flex; gap: 16px; }
+.rv3-pill { flex: 1; height: 44px; border: 2.5px solid #15172A; border-radius: 999px; background: #EDEAF8; padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 14px; }
+.rv3-pill b { font-family: 'Martian Mono', monospace; font-weight: 600; font-size: 18px; }
+.rv3-foot { position: absolute; left: 24px; right: 24px; bottom: 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.rv3-fine { width: 360px; font-family: 'Martian Mono', monospace; font-size: 9px; line-height: 1.5; color: #4A4E69; }
+.rv3-url { font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: 15px; white-space: nowrap; }
+/* card modal buttons (replace the old dark/gold inline styles) */
+#posterInner > div > button { background: #FFF6D6 !important; color: #15172A !important; border: 2.5px solid #15172A !important; border-radius: 999px !important; padding: 11px 24px !important; font-family: 'Schibsted Grotesk', sans-serif !important; font-weight: 800 !important; letter-spacing: .04em !important; }
+#posterInner > button { color: #FFF6D6 !important; font-family: 'Martian Mono', monospace !important; font-size: 1rem !important; }
+</style>
+<style id="rv-card-styles" media="not all">
 .rv-card { position: relative; width: 600px; height: 750px; overflow: hidden; box-sizing: border-box; background: #0a0b0b;
     border: 1px solid #2a2a26; font-family: 'JetBrains Mono', monospace; color: #d4d4d4; }
 .rv-card * { box-sizing: border-box; }
@@ -1340,7 +2054,7 @@ const RV_CARD_PHOTO_BASE = 'photos/';
 /* Theme per tier. Colors are literal (not var()) because inline SVG
    is serialized to an image by html2canvas and can't see CSS variables. */
 const RV_CARD_THEMES = {
-    'Super Villain':     { label: 'Super Villain',     stamp: 'Villain', icon: 'warn',  silhouette: 'mask',
+    'Rotating Villain':  { label: 'Rotating Villain',  stamp: 'Villain', icon: 'warn',  silhouette: 'mask',
                            accent: '#ff3b30', mid: '#9e1b1b', dark: '#2a0606', glow: 'rgba(255,59,48,0.55)' },
     'Strategic Rotator': { label: 'Strategic Rotator', stamp: 'Rotator', icon: 'cycle', silhouette: null,
                            accent: '#d4af37', mid: '#8b6914', dark: '#241c04', glow: 'rgba(212,175,55,0.5)' },
@@ -1350,16 +2064,18 @@ const RV_CARD_THEMES = {
                            accent: '#a0a0a0', mid: '#555555', dark: '#161616', glow: 'rgba(160,160,160,0.35)' }
 };
 
-/* The data has 'Rare' (92 members) as well as 'Rarely Rotates' (8). The roster
-   already treats them as the same badge; the old poster did not (stamp fell
-   through to "ROTATES"). Normalize here so both get the same card. */
+/* Legacy/alias values ('Super Villain', 'Rare') are resolved by rvTier() so the roster
+   badge and the card always agree. Unknown values fall back to 'Rarely Rotates'. */
 function rvCardTier(pattern) {
-    if (pattern === 'Rare') return 'Rarely Rotates';
-    return RV_CARD_THEMES[pattern] ? pattern : 'Rarely Rotates';
+    const tier = rvTier(pattern);
+    return RV_CARD_THEMES[tier] ? tier : 'Rarely Rotates';
 }
 
 function rvEsc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function rvMissed(m) {                    // Nov 30 2026: absences that pass the flip test = the number the tier uses (old: m.decisive_absent)
+    return (m && m.decisive_absent_flip != null) ? m.decisive_absent_flip : (m ? m.decisive_absent : 0);
 }
 function rvNum(n) {                       // null-safe integer for display
     const v = Number(n);
@@ -1414,7 +2130,7 @@ function rvFlagSVG(color) {
    silhouette with no seams where parts overlap.
    The SVG's coordinate space is card pixels offset by (270, 100), so the <img> sits at
    left:270px; top:100px at 1:1. */
-/* Faceless suited figure, superimposed behind the identity block (Super Villain only).
+/* Faceless suited figure, superimposed behind the identity block (Rotating Villain only).
    Own <img> data-URI SVG (html2canvas-safe: no CSS vars, no filters). Glow = layered strokes + radial gradients.
    viewBox 0 0 224 244; the bottom is hidden by the HUD panel. */
 function rvLurkerSVG(t) {
@@ -1516,7 +2232,314 @@ function rvFitName(card) {
 }
 
 /* Builds the card HTML. Pure string builder (no DOM access) so it is easy to test. */
+/* Card v3 (light sticker look). Pure string builder, no DOM access. All colors literal hex. */
+/* Tier duotone photo (Nov 30 2026; replaces plain grayscale on the card). Shadows = ink, highlights = the tier color lightened.
+   Auto-levels first (2nd to 98th percentile) so dark portraits keep full contrast, which also fixes the muddy marigold on dark photos.
+   Like the old grayscale it is baked into the pixels (html2canvas ignores CSS filters). Limited Record uses a neutral gray-blue. */
+const RV_DUOTONE_TIER_HEX = { 'Rotating Villain': '#F4573F', 'Strategic Rotator': '#FFC21A', 'Rarely Rotates': '#14B8A6', 'Limited Record': '#8A8FA8' };
+function rvDuotonePixels(p, tierHex) {                      // p = ImageData.data (modified in place)
+    const hx = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16));
+    const mixc = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+    const tier = hx(tierHex), ink = [21, 23, 42];
+    const dark = mixc(ink, tier, 0.12), light = mixc(tier, [255, 255, 255], 0.35);
+    const hist = new Uint32Array(256); let n = 0, sum = 0;
+    for (let i = 0; i < p.length; i += 4) { const L = Math.round(0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]); hist[L]++; n++; sum += L; }
+    const pct = q => { let a = 0; for (let v = 0; v < 256; v++) { a += hist[v]; if (a >= n * q) return v; } return 255; };
+    let lo = pct(0.02), hi = pct(0.98); if (hi - lo < 40) { lo = 0; hi = 255; }
+    const gamma = (sum / n) < 105 ? 0.8 : 1;                // lift very dark portraits
+    for (let i = 0; i < p.length; i += 4) {
+        let t = (0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2] - lo) / (hi - lo);
+        t = Math.max(0, Math.min(1, t)); t = Math.pow(t, gamma); t = Math.max(0, Math.min(1, (t - 0.5) * 1.08 + 0.5));
+        p[i] = dark[0] + (light[0] - dark[0]) * t; p[i + 1] = dark[1] + (light[1] - dark[1]) * t; p[i + 2] = dark[2] + (light[2] - dark[2]) * t;
+    }
+}
+function rvTierDuotonePhoto(url, tierHex) {
+    return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+            try {
+                const c = document.createElement('canvas');
+                c.width = img.naturalWidth; c.height = img.naturalHeight;
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                const d = ctx.getImageData(0, 0, c.width, c.height);
+                rvDuotonePixels(d.data, tierHex);
+                ctx.putImageData(d, 0, 0);
+                resolve(c.toDataURL('image/jpeg', 0.92));
+            } catch (e) { resolve(url); }                  // canvas blocked: show the original photo
+        };
+        img.onerror = () => resolve(null);                 // missing photo: the card shows initials
+        img.src = url;
+    });
+}
+/* Photocopy photo (Nov 30 2026; replaces the tier duotone on the card). Black-and-white xerox look: auto-levels, noisy hard contrast,
+   toner streaks, specks and a dirty left/bottom edge. No text or stamp on the photo. Baked into the pixels (html2canvas ignores CSS filters).
+   Resizes to a fixed 460px width first so grain looks the same on 175px and 1000px source photos. Seeded per URL so a card always renders identically. */
+function rvPhotocopyPixels(c, seedStr) {
+    const ctx = c.getContext('2d'), W = c.width, H = c.height;
+    let a = 2166136261; for (let i = 0; i < seedStr.length; i++) { a ^= seedStr.charCodeAt(i); a = Math.imul(a, 16777619); }
+    const rng = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const d = ctx.getImageData(0, 0, W, H), p = d.data;
+    const hist = new Uint32Array(256); let n = 0;
+    for (let i = 0; i < p.length; i += 4) { hist[Math.round(0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2])]++; n++; }
+    const pct = q => { let s = 0; for (let v = 0; v < 256; v++) { s += hist[v]; if (s >= n * q) return v; } return 255; };
+    let lo = pct(0.02), hi = pct(0.98); if (hi - lo < 40) { lo = 0; hi = 255; }
+    for (let i = 0; i < p.length; i += 4) {
+        let l = (0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2] - lo) / (hi - lo) * 255;   // auto-levels
+        l += (rng() - 0.5) * 70;                                                              // toner noise
+        let v = Math.max(0, Math.min(255, (l - 118) * 2.1 + 128)) / 255;                      // hard contrast
+        p[i] = 26 + v * 216; p[i + 1] = 26 + v * 214; p[i + 2] = 28 + v * 204;                // ink to warm paper
+    }
+    ctx.putImageData(d, 0, 0);
+    for (let i = 0; i < 24; i++) { ctx.fillStyle = 'rgba(20,20,20,' + (0.07 + rng() * 0.15) + ')'; ctx.fillRect(rng() * W, 0, 1 + rng() * 3, H); }   // vertical toner streaks
+    for (let i = 0; i < 110; i++) { ctx.fillStyle = 'rgba(20,20,20,.6)'; ctx.fillRect(rng() * W, rng() * H, 1 + rng() * 2, 1 + rng() * 2); }     // specks
+    let g = ctx.createLinearGradient(0, 0, 30, 0); g.addColorStop(0, 'rgba(0,0,0,.8)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 30, H);
+    g = ctx.createLinearGradient(0, H, 0, H - 26); g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, H - 26, W, 26);
+}
+function rvPhotocopyPhoto(url) {
+    return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+            try {
+                const c = document.createElement('canvas');
+                c.width = 460; c.height = Math.round(460 * img.naturalHeight / img.naturalWidth);
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                rvPhotocopyPixels(c, url);
+                resolve(c.toDataURL('image/jpeg', 0.92));
+            } catch (e) { resolve(url); }                  // canvas blocked: show the original photo
+        };
+        img.onerror = () => resolve(null);                 // missing photo: the card shows initials
+        img.src = url;
+    });
+}
+const RV_CARD_V3 = {
+    'Rotating Villain':  { fill: '#F4573F' },
+    'Strategic Rotator': { fill: '#FFC21A' },
+    'Rarely Rotates':    { fill: '#14B8A6' },
+    'Limited Record':    { fill: '#E4E3EC' }
+};
+/* Caucus pills. Data: member.caucuses = [{id, label, congresses:[...]}], written by
+   post_process_json.py from caucus_membership.json. Null-safe: older/cached JSON without
+   the field simply shows no pills. Roster pills copy the inline style of the 70+/Retired pills;
+   card flags copy the .rv3-flag style. Colors are literal hex (html2canvas cannot read CSS vars). */
+const RV_CAUCUS_STYLE = {
+    blue_dog:        { fill: '#DCE4FF' },
+    problem_solvers: { fill: '#C9F2EC' },
+    cpc:             { fill: '#D9F0C4' },
+    cbc:             { fill: '#FFD9D2' },
+    chc:             { fill: '#E8DDFB' }
+};
+const RV_CAUCUS_FALLBACK = { fill: '#EDEAF8' };
+/* Popup text per caucus (plain facts only; no characterizations). */
+const RV_CAUCUS_INFO = {
+    blue_dog:        { name: 'Blue Dog Coalition',                 what: 'A caucus of Democrats in the House.' },
+    problem_solvers: { name: 'Problem Solvers Caucus',             what: 'A bipartisan caucus with members from both parties.' },
+    cpc:             { name: 'Congressional Progressive Caucus',   what: 'A caucus of progressive Democrats.' },
+    cbc:             { name: 'Congressional Black Caucus',         what: 'The caucus of Black members of Congress. Roster checked against the caucus\u2019s own member list.' },
+    chc:             { name: 'Congressional Hispanic Caucus',      what: 'The caucus of Hispanic members of Congress.' }
+};
+
+/* [118, 119] -> "118th, 119th Congress" (Congress numbers in this data are all 'th') */
+function rvCongressLabel(congresses) {
+    const list = (Array.isArray(congresses) ? congresses : []).filter(n => Number.isInteger(n));
+    if (!list.length) return '';
+    return list.map(n => n + 'th').join(', ') + ' Congress';
+}
+function rvCaucusList(member) {
+    return Array.isArray(member && member.caucuses) ? member.caucuses.filter(c => c && c.label) : [];
+}
+/* ---- Member badges (caucus + ideology + committee role + PAC share). One list feeds roster rows AND the card. ---- */
+const RV_IDEOLOGY_TOP_N = 10;        // "#N most conservative Dem" shows for ranks 1..N
+const RV_PAC_MIN_SHARE = 0.5;        // "NN% PAC money" shows at or above this share of receipts (set after reviewing the FEC data)
+const RV_BADGE_FILL = { ideology: '#FFE8A3', committee: '#D2ECF7', pac: '#E4E3EC', aipacRed: '#F4573F', aipacGreen: '#6EDBA8' };   // aipac* added Nov 2026
+const RV_AIPAC_MIN = 1;              // red when AIPAC PAC direct money + United Democracy Project spending FOR the member is at least this many dollars (FEC)
+const RV_FEC_CURRENT_CYCLE = 2026;   // PAC pills from any other cycle show the year, e.g. "62% PAC money (2022)"
+const RV_CARD_BADGE_MAX = 5;         // the card has room for this many pills; extras collapse into "+N"
+
+function rvOrdinal(n) {
+    const v = n % 100, suf = (v >= 11 && v <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+    return n + suf;
+}
+function rvShortMoney(n) { n = Math.round(n); return n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n); }
+function rvTrunc(text, max) { const t = String(text || ''); return t.length > max ? t.slice(0, max - 1).trimEnd() + '\u2026' : t; }
+
+/* Returns [{label, tip, fill}] in display order. Every field is optional/null-safe. */
+function rvMemberBadges(member) {
+    const out = [];
+    const ide = member && member.ideology;
+    if (ide && Number.isInteger(ide.rank) && ide.rank >= 1 && ide.rank <= RV_IDEOLOGY_TOP_N) {
+        out.push({ label: '#' + ide.rank + ' most conservative Dem' + (ide.congress && ide.congress !== 119 ? ' (' + rvOrdinal(ide.congress) + ')' : ''),
+                  tip: 'Ranked ' + rvOrdinal(ide.rank) + ' most conservative of ' + ide.of + ' Democrats in the ' + rvOrdinal(ide.congress) + ' Congress (DW-NOMINATE, Voteview)',
+                  head: rvOrdinal(ide.rank) + ' most conservative Democrat',
+                  body: 'Ranked ' + rvOrdinal(ide.rank) + ' of ' + ide.of + ' Democrats in the ' + rvOrdinal(ide.congress) + ' Congress by voting record (DW-NOMINATE score, Voteview). Rank 1 is the most conservative.',
+                  fill: RV_BADGE_FILL.ideology });
+    }
+    (Array.isArray(member && member.committees) ? member.committees : []).forEach(c => {
+        if (!c || !c.title || c.title === 'Member' || c.title === 'Ex Officio') return;
+        out.push({ label: rvTrunc(c.title + ', ' + c.short, 38), tip: c.title + ', ' + c.name + ' (119th Congress)',
+                   head: c.title + ', ' + (c.short || c.name), body: c.title + ' of the ' + c.name + ' in the 119th Congress.', fill: RV_BADGE_FILL.committee });
+    });
+    const fec = member && member.fec;
+    if (fec && Number.isFinite(fec.pac_share) && fec.pac_share >= RV_PAC_MIN_SHARE) {
+        out.push({ label: Math.round(fec.pac_share * 100) + '% PAC money' + (fec.cycle && fec.cycle !== RV_FEC_CURRENT_CYCLE ? ' (' + fec.cycle + ')' : ''),   // was: no year
+                   tip: 'PACs gave $' + rvNum(fec.pac) + ' of $' + rvNum(fec.receipts) + ' raised in the ' + fec.cycle + ' cycle (FEC)',
+                   head: Math.round(fec.pac_share * 100) + '% of money raised came from PACs',
+                   body: 'In the ' + fec.cycle + ' election cycle, PACs gave $' + rvNum(fec.pac) + ' of the $' + rvNum(fec.receipts) + ' this member raised'
+                       + (Number.isFinite(fec.individual) ? ' (individual donors: $' + rvNum(fec.individual) + ')' : '') + '. Source: FEC, checked against the FEC API.'
+                       + (fec.cycle !== RV_FEC_CURRENT_CYCLE ? ' This is the latest cycle with real fundraising, not ' + RV_FEC_CURRENT_CYCLE + '.' : ''),
+                   fill: RV_BADGE_FILL.pac });
+    }
+    /* AIPAC pill (FEC only: AIPAC PAC + its super PAC United Democracy Project). Red = took/benefited; green = none found. No data = no pill. */
+    const ap = member && member.aipac;
+    if (ap && Number.isFinite(ap.support) && Array.isArray(ap.cycles) && ap.cycles.length) {
+        const cyc = ap.cycles.join(', ');
+        /* before earmarks (Nov 2026): the scope text said it "does not count gifts from individual AIPAC members or other pro-Israel PACs" */
+        const scope = ' The headline figure counts only AIPAC\u2019s own two committees (AIPAC PAC and the United Democracy Project super PAC) in the ' + cyc + ' cycles, from FEC filings. '
+                    + 'It does not count other gifts from individual AIPAC supporters or other pro-Israel PACs, so it is narrower than trackaipac.com. Totals for 2026 are incomplete until final filings.';
+        /* bundled = donors\u2019 own gifts that AIPAC PAC passed along (FEC \u201cearmarked\u201d); only gifts the member\u2019s own filing confirms are counted */
+        const bun = ap.bundled > 0 ? ' Also $' + rvNum(ap.bundled) + ' in donors\u2019 own gifts that AIPAC\u2019s PAC passed along ("earmarked"), each confirmed in the member\u2019s own FEC filing. This is donors\u2019 money, not AIPAC\u2019s, so it is not in the headline figure.'
+                    + (ap.bundled_unverified > 0 ? ' Another $' + rvNum(ap.bundled_unverified) + ' could not be confirmed and is left out.' : '') : '';
+        const vs = ap.ie_vs > 0 ? ' The super PAC also spent $' + rvNum(ap.ie_vs) + ' AGAINST this member.' : '';
+        if (ap.support >= RV_AIPAC_MIN) {
+            out.push({ label: 'AIPAC $' + rvShortMoney(ap.support), tip: 'AIPAC PAC and United Democracy Project money for this member: $' + rvNum(ap.support) + ' (FEC)',
+                       head: '$' + rvNum(ap.support) + ' from AIPAC\u2019s PAC and super PAC',
+                       body: '$' + rvNum(ap.direct) + ' given directly by AIPAC PAC and $' + rvNum(ap.ie_for) + ' of independent spending to support this member.' + bun + vs + scope,
+                       fill: RV_BADGE_FILL.aipacRed });
+        } else if (ap.bundled >= RV_AIPAC_MIN) {          // no AIPAC money of its own, but confirmed donor gifts passed through AIPAC's PAC
+            out.push({ label: 'AIPAC-bundled $' + rvShortMoney(ap.bundled), tip: 'Donor gifts passed through AIPAC PAC to this member: $' + rvNum(ap.bundled) + ' (FEC)',
+                       head: '$' + rvNum(ap.bundled) + ' in donor gifts bundled by AIPAC\u2019s PAC',
+                       body: 'No direct AIPAC PAC contributions and no United Democracy Project spending in support of this member.' + bun + vs + scope,
+                       fill: RV_BADGE_FILL.aipacRed });
+        } else {
+            out.push({ label: 'No AIPAC PAC money', tip: 'No AIPAC PAC or United Democracy Project money found for this member (FEC)',
+                       head: 'No AIPAC PAC or super PAC money found',
+                       body: 'The FEC shows no direct AIPAC PAC contributions and no United Democracy Project spending in support of this member.'
+                             + (ap.bundled_unverified > 0 ? ' AIPAC\u2019s PAC filing lists $' + rvNum(ap.bundled_unverified) + ' in earmarked donor gifts to this member that the member\u2019s own filing does not confirm, so they are not counted.' : '') + vs + scope,
+                       fill: RV_BADGE_FILL.aipacGreen });
+        }
+    }
+    rvCaucusList(member).forEach(c => {
+        const st = RV_CAUCUS_STYLE[c.id] || RV_CAUCUS_FALLBACK;
+        const info = RV_CAUCUS_INFO[c.id] || {};
+        out.push({ label: c.label, tip: c.label + (rvCongressLabel(c.congresses) ? ' \u2014 ' + rvCongressLabel(c.congresses) : ''),
+                   head: info.name || c.label,
+                   body: (info.what ? info.what + ' ' : '') + (rvCongressLabel(c.congresses) ? 'Member in the ' + rvCongressLabel(c.congresses) + '.' : ''),
+                   fill: st.fill });
+    });
+    return out;
+}
+function rvCaucusPillsRoster(member) {
+    return rvMemberBadges(member).map(b =>
+        '<span class="rv-pill rv-has-tip" tabindex="0" data-tip-head="' + rvEsc(b.head || b.label) + '" data-tip-body="' + rvEsc(b.body || b.tip || '') + '" style="background:' + b.fill + ';">' + rvEsc(b.label) + '</span>').join('');   // was title=tip (native tooltip)
+}
+function rvCaucusFlagsCard(member) {
+    const all = rvMemberBadges(member);
+    const shown = all.length > RV_CARD_BADGE_MAX ? all.slice(0, RV_CARD_BADGE_MAX - 1) : all;
+    const more = all.length - shown.length;
+    return shown.map(b => '<span class="rv3-flag caucus" style="background:' + b.fill + ';">' + rvEsc(b.label) + '</span>').join('')
+         + (more > 0 ? '<span class="rv3-flag caucus">+' + more + ' more</span>' : '');
+}
+
+/* Key for the roster pills. Built from the same constants/styles as the pills themselves. */
+function rvPillLegendHTML() {
+    const pill = (txt, fill, extra) => '<span class="rv-pill" style="background:' + fill + ';' + (extra || '') + '">' + rvEsc(txt) + '</span>';
+    const item = (pillHTML, text) => '<div class="rv-key-item">' + pillHTML + '<span class="rv-key-text">' + text + '</span></div>';
+    const caucus = (id, label, text) => item(pill(label, RV_CAUCUS_STYLE[id].fill), text);
+    return '<div class="rv-key" role="note" aria-label="Key to the pills">'
+        + '<div class="rv-key-title">KEY TO THE PILLS</div>'
+        + '<div class="rv-key-grid">'
+        + item('<span class="rv-pill rv-pill-age">70+</span>', 'Age 70 or older')
+        + item('<span class="rv-pill rv-pill-retired">Retired</span>', 'No longer in Congress')
+        + item(pill('#1 most conservative Dem', RV_BADGE_FILL.ideology), 'Top ' + RV_IDEOLOGY_TOP_N + ' most conservative Democrats by voting record (DW-NOMINATE, Voteview)')
+        + item(pill('Chairman, Appropriations', RV_BADGE_FILL.committee), 'Leads a committee: Chairman, Ranking Member or Vice Chairman (119th Congress)')
+        + item(pill(Math.round(RV_PAC_MIN_SHARE * 100) + '% PAC money', RV_BADGE_FILL.pac), 'PACs gave at least ' + Math.round(RV_PAC_MIN_SHARE * 100) + '% of the member\u2019s campaign receipts (FEC). A year in parentheses means their latest cycle with real fundraising was not ' + RV_FEC_CURRENT_CYCLE)
+        + caucus('blue_dog', 'Blue Dog', 'Blue Dog Coalition')
+        + caucus('problem_solvers', 'Problem Solvers', 'Problem Solvers Caucus (bipartisan)')
+        + caucus('cpc', 'Progressive Caucus', 'Congressional Progressive Caucus')
+        + caucus('cbc', 'Black Caucus', 'Congressional Black Caucus')
+        + caucus('chc', 'Hispanic Caucus', 'Congressional Hispanic Caucus')
+        + '</div>'
+        + '<div class="rv-key-foot">Hover a pill for details.</div>'
+        + '</div>';
+}
+
+/* OLD caucus-only pill builders (retired Nov 2026):
+function rvCaucusPillsRoster(member) {
+    return rvCaucusList(member).map(c => {
+        const st = RV_CAUCUS_STYLE[c.id] || RV_CAUCUS_FALLBACK;
+        const tip = rvEsc(c.label + (rvCongressLabel(c.congresses) ? ' \u2014 ' + rvCongressLabel(c.congresses) : ''));
+        return '<span class="rv-pill" title="' + tip + '" style="background:' + st.fill + ';">' + rvEsc(c.label) + '</span>';
+    }).join('');
+}
+function rvCaucusFlagsCard(member) {
+    return rvCaucusList(member).map(c => {
+        const st = RV_CAUCUS_STYLE[c.id] || RV_CAUCUS_FALLBACK;
+        return '<span class="rv3-flag caucus" style="background:' + st.fill + ';">' + rvEsc(c.label) + '</span>';
+    }).join('');
+}
+*/
+
 function rvBuildCardHTML(member, photoSrc) {
+    const tier = rvCardTier(member.pattern);
+    const t = RV_CARD_THEMES[tier];
+    const fill = (RV_CARD_V3[tier] || RV_CARD_V3['Rarely Rotates']).fill;
+    const tags = member.tags || [];
+    const chamber = (member.chamber || 'house').toLowerCase().replace(/^./, c => c.toUpperCase());
+    const words = String(t.label).split(' ');
+    const stampTxt = words.length > 1 ? words.map(w => `<span>${rvEsc(w)}</span>`).join('') : `<span>${rvEsc(t.label)}</span>`;
+    const initials = String(member.name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    const photo = photoSrc
+        ? `<div class="rv3-photo" style="background-image:url('${photoSrc}')"></div>`
+        : `<div class="rv3-photo">${rvEsc(initials)}</div>`;
+    const since = member.first_elected
+        ? `Elected ${rvEsc(member.first_elected)}${member.years_in_congress ? ` &middot; ${rvEsc(member.years_in_congress)} yrs in Congress` : ''}` : '';
+    const flags = (tags.includes('over_70') ? `<span class="rv3-flag age">Age ${rvEsc(member.age || '70+')}</span>` : '')
+                + (tags.includes('retired') ? `<span class="rv3-flag">Retired</span>` : '');
+    const caucusHTML = rvCaucusFlagsCard(member);
+
+    return `
+    <div class="rv-card rv3-card">
+        <div class="rv3-band" style="background:${fill}"><span>Congressional Betrayal Record</span><span>${chamber} &middot; ${rvEsc(member.state)}</span></div>
+        ${photo}
+        <div class="rv3-stamp" style="background:${fill}">${stampTxt}</div>
+        ${caucusHTML ? `<div class="rv3-caus">${caucusHTML}</div>` : ''}
+        <div class="rv3-col">
+            <div class="rv3-name">${rvEsc(member.name)}</div>
+            ${flags ? `<div class="rv3-flags">${flags}</div>` : ''}
+            <div class="rv3-meta">${chamber} &middot; ${rvEsc(member.state)} &middot; Democrat</div>
+            ${since ? `<div class="rv3-since">${since}</div>` : ''}
+        </div>
+        <div class="rv3-tab">Deciding Votes</div>
+        <div class="rv3-tiles">
+            <div class="rv3-tile yes"><div class="rv3-num">${rvNum(member.decisive_betrayals)}</div><div class="rv3-lbl">Voted Yes</div></div>
+            <!-- before Nov 30 2026: <div class="rv3-tile miss"><div class="rv3-num">${rvNum(member.decisive_absent)}</div><div class="rv3-lbl">Went Missing</div></div> -->
+            <div class="rv3-tile miss"><div class="rv3-num">${rvNum(rvMissed(member))}</div><div class="rv3-lbl">Missed Key Votes</div></div>
+        </div>
+        <!-- before Nov 30 2026: <div class="rv3-cap">On votes Democrats could have blocked</div> -->
+        <!-- Nov 30 2026 first version wrapped to 2 lines and was covered by the pills: Yes = blockable votes &middot; Missed = absent when the GOP won by &le; Dems absent -->
+        <div class="rv3-cap" style="white-space:nowrap;">Yes: blockable votes &middot; Missed: GOP won by &le; Dems absent</div>
+        <div class="rv3-sec">
+            <div class="rv3-pill"><span>Skipped Work</span><b>${rvNum(member.absent)}</b></div>
+            <div class="rv3-pill"><span>Against Dem Bills</span><b>${rvNum(member.voted_against_dems)}</b></div>
+        </div>
+        <div class="rv3-foot">
+            <div class="rv3-fine">Congresses 111, 116, 118-119: the years Democrats had enough votes to block GOP legislation. Tier counts both numbers.</div>
+            <div class="rv3-url">rotatingvillains.org</div>
+        </div>
+    </div>`;
+}
+/* Fit the name to at most two lines (unscaled px; runs before rvScalePoster). */
+function rvFitNameV3(card) {
+    const el = card && card.querySelector('.rv3-name');
+    if (!el) return;
+    let size = 46;
+    el.style.fontSize = size + 'px';
+    while (el.scrollHeight > size * 2.05 && size > 22) { size -= 1; el.style.fontSize = size + 'px'; }
+}
+
+/* Dark card v2 builder: retained, not called. */
+function rvBuildCardHTML_dark_v2(member, photoSrc) {
     const tier = rvCardTier(member.pattern);
     const t = RV_CARD_THEMES[tier];
     const tags = member.tags || [];
@@ -1563,10 +2586,11 @@ function rvBuildCardHTML(member, photoSrc) {
             <div class="rv-hud-row">
                 <div class="rv-hud-cell"><div class="rv-num a">${rvNum(member.decisive_betrayals)}</div><div class="rv-lbl a">Voted Yes</div></div>
                 <div class="rv-hud-div"></div>
-                <div class="rv-hud-cell"><div class="rv-num y">${rvNum(member.decisive_absent)}</div><div class="rv-lbl y">Went Missing</div></div>
+                <!-- before Nov 30 2026: <div class="rv-hud-cell"><div class="rv-num y">${rvNum(member.decisive_absent)}</div><div class="rv-lbl y">Went Missing</div></div> -->
+                <div class="rv-hud-cell"><div class="rv-num y">${rvNum(rvMissed(member))}</div><div class="rv-lbl y">Missed Key Votes</div></div>
             </div>
-            <div class="rv-hud-cap">On votes Dems could have blocked</div>
-            <div class="rv-hud-fine">Congresses 111, 116, 118-119 — the years Democrats had enough votes to block GOP legislation</div>
+            <div class="rv-hud-cap">Blockable votes + votes lost by absences</div>
+            <div class="rv-hud-fine">Missed = absent when the GOP won by no more than the Dems absent. Congresses 111, 116, 118-119. Tier counts both.</div>
         </div>
 
         <div class="rv-stats">
@@ -1583,13 +2607,15 @@ function rvBuildCardHTML(member, photoSrc) {
 /* Renders into a container element. Returns the .rv-card element. */
 async function rvRenderCard(container, member) {
     const photoUrl = member.bioguide_id ? `${RV_CARD_PHOTO_BASE}${encodeURIComponent(member.bioguide_id)}.jpg` : null;
-    const photoSrc = photoUrl ? await rvGrayscalePhoto(photoUrl) : null;
+    /* before Nov 30 2026 (plain grayscale): const photoSrc = photoUrl ? await rvGrayscalePhoto(photoUrl) : null; */
+    /* before Nov 30 2026 (tier duotone, rejected): const photoSrc = photoUrl ? await rvTierDuotonePhoto(photoUrl, RV_DUOTONE_TIER_HEX[rvTier(member.pattern)] || RV_DUOTONE_TIER_HEX['Limited Record']) : null; */
+    const photoSrc = photoUrl ? await rvPhotocopyPhoto(photoUrl) : null;
     container.innerHTML = rvBuildCardHTML(member, photoSrc);
     if (document.fonts && document.fonts.load) {
-        try { await Promise.all([document.fonts.load('60px "Big Shoulders Display"'), document.fonts.load('62px "Anton"'), document.fonts.load('700 40px "Oswald"'), document.fonts.load('600 16px "JetBrains Mono"')]); } catch (e) {}
+        try { await Promise.all([document.fonts.load('60px "Big Shoulders Display"'), document.fonts.load('62px "Anton"'), document.fonts.load('700 40px "Oswald"'), document.fonts.load('600 16px "JetBrains Mono"'), document.fonts.load('900 46px "Schibsted Grotesk"'), document.fonts.load('800 15px "Schibsted Grotesk"'), document.fonts.load('600 54px "Martian Mono"'), document.fonts.load('400 14px "Instrument Sans"')]); } catch (e) {}
     }
     const card = container.querySelector('.rv-card');
-    rvFitName(card);
+    rvFitNameV3(card);
     return card;
 }
 /* ============== end RV CARD (portable) ============== */
@@ -1635,7 +2661,7 @@ async function showMemberPoster(memberName) {
     window._currentPosterMember = member;
     window._currentPosterTheme = RV_CARD_THEMES[rvCardTier(member.pattern)];
     const db = document.getElementById('posterDonorBtn');
-    if (db) { db.textContent = '💰 TOP DONORS'; }
+    if (db) { db.textContent = 'TOP DONORS'; }
 }
 
 /* LEGACY card (v1) - retained, not called. */
@@ -1795,7 +2821,7 @@ function showMemberPoster_legacy_v1(memberName) {
     const ds = document.getElementById('posterDonorSection');
     if (ds) ds.style.display = 'none';
     const db = document.getElementById('posterDonorBtn');
-    if (db) { db.textContent = '💰 TOP DONORS'; }
+    if (db) { db.textContent = 'TOP DONORS'; }
     document.body.style.overflow = 'hidden';
 }
 
@@ -1804,22 +2830,67 @@ function closePoster() {
     document.body.style.overflow = '';
 }
 
+/* Shows a short status on a copy button WITHOUT changing its size (the button reserves room for every label, see .rv-copywrap). */
+function rvFlashCopyLabel(btn, text, idleText, ms) {
+    const lbl = btn && btn.querySelector ? btn.querySelector('.rv-copylbl') : null;
+    if (!lbl) return;
+    clearTimeout(btn._rvCopyTimer);
+    lbl.textContent = text;
+    if (idleText) btn._rvCopyTimer = setTimeout(() => { lbl.textContent = idleText; }, ms || 2000);
+}
+
+/* Fallback for browsers/contexts where navigator.clipboard is unavailable or refuses (older Safari, non-secure page). Returns true on success. */
+function rvCopyTextFallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+}
+
+function copyPosterText(btn) {
+    // The button is passed in by the onclick handler. The old code read the global `event` inside the async callback, where it no
+    // longer exists, so the text WAS copied but the label never changed (no sign for the user).
+    const m = window._currentPosterMember;
+    if (!m) return;
+    const tier = RV_TIERS[rvTier(m.pattern)];
+    const text = `${(tier ? tier.label : String(m.pattern || '')).toUpperCase()}: ${rvDisplayName(m.name)} (${m.state})
+
+Congressional Betrayal Record:
+- Voted YES on votes Dems could have blocked: ${m.decisive_betrayals || 0}
+- Missed votes the GOP won by no more than the Democrats absent: ${rvMissed(m) || 0}
+- Voted AGAINST Dem bills: ${m.voted_against_dems || 0} times`;
+    /* before Nov 30 2026: "- Deciding Votes: N YES votes on bills Dems could have blocked" / "- Went Missing: N absences on key votes" */
+
+    const done = ok => rvFlashCopyLabel(btn, ok ? 'COPIED' : 'COPY FAILED', 'COPY TEXT', 2000);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => done(true), () => done(rvCopyTextFallback(text)));
+    } else {
+        done(rvCopyTextFallback(text));
+    }
+}
+
+/* ---- before Nov 30 2026 (kept for reference) ----
 function copyPosterText() {
     const m = window._currentPosterMember;
     if (!m) return;
-    const text = `🚨 ${m.pattern.toUpperCase()}: ${m.name} (${m.state})
+    const tier = RV_TIERS[rvTier(m.pattern)];
+    const text = `${(tier ? tier.label : String(m.pattern || '')).toUpperCase()}: ${rvDisplayName(m.name)} (${m.state})
 
-📊 Congressional Betrayal Record:
-- 🎯 Deciding Votes: ${m.decisive_betrayals || 0} YES votes on bills Dems could have blocked
-- 🎯 Went Missing: ${m.decisive_absent || 0} absences on key votes
-- Voted AGAINST Dem bills: ${m.voted_against_dems} times`;
+Congressional Betrayal Record:
+- Deciding Votes: ${m.decisive_betrayals || 0} YES votes on bills Dems could have blocked
+- Went Missing: ${m.decisive_absent || 0} absences on key votes
+- Voted AGAINST Dem bills: ${m.voted_against_dems || 0} times`;
 
     navigator.clipboard.writeText(text).then(() => {
         const btn = event.target;
-        btn.textContent = '✅ COPIED!';
-        setTimeout(() => btn.textContent = '📋 COPY FOR SOCIAL MEDIA', 2000);
+        btn.textContent = 'COPIED';
+        setTimeout(() => btn.textContent = 'COPY TEXT', 2000);
     });
 }
+---- end of old copyPosterText ---- */
 
 
 function renderTrendChart() {
@@ -2186,8 +3257,8 @@ function showKTO(type) {
                     </div>
                 </div>
                 <div style="display:flex; gap:15px; font-size:0.8rem; color:#666; margin-bottom:10px; flex-wrap:wrap;">
-                    ${date ? `<span>📅 ${date}</span>` : ''}
-                    <span>🏛 ${vote.chamber} · Congress ${vote.congress}</span>
+                    ${date ? `<span>${date}</span>` : ''}
+                    <span>${vote.chamber} · Congress ${vote.congress}</span>
                     <a href="${vote.voteview_url}" target="_blank" style="color:#4682b4; text-decoration:none; margin-left:auto;">View on VoteView →</a>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -2215,7 +3286,7 @@ function showPosterDonors() {
     // Toggle
     if (section.style.display !== 'none') {
         section.style.display = 'none';
-        btn.textContent = '💰 TOP DONORS';
+        btn.textContent = 'TOP DONORS';
         return;
     }
 
@@ -2270,9 +3341,56 @@ document.getElementById('posterModal').addEventListener('click', function(e) {
     if (e.target === this) closePoster();
 });
 
+async function copyPosterImage(btn) {
+    if (!btn) btn = window.event && window.event.target && window.event.target.closest ? window.event.target.closest('button') : null;
+    if (btn && btn._rvBusy) return;                       // ignore clicks while a capture is running
+    if (btn) btn._rvBusy = true;
+    rvFlashCopyLabel(btn, 'CAPTURING...');                // no idle text: stays until the result is known
+    const finish = (label) => { if (btn) btn._rvBusy = false; rvFlashCopyLabel(btn, label, 'COPY CARD IMAGE', 2000); };
+    try {
+        if (typeof html2canvas === 'undefined') throw new Error('html2canvas not loaded');
+        const posterEl = document.getElementById('posterContent');
+        const canvas = await html2canvas(posterEl, {
+            backgroundColor: null,
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            logging: false,
+            // Capture at the card's native 600x750 even if it is scaled down for a small screen
+            onclone: (doc) => {
+                const w = doc.getElementById('posterContent');
+                if (!w) return;
+                w.style.width = '600px'; w.style.height = '750px';
+                const c = w.querySelector('.rv-card');
+                if (c) c.style.transform = 'none';
+            }
+        });
+        canvas.toBlob(async (blob) => {
+            if (!blob) { finish('FAILED'); return; }
+            try {
+                await navigator.clipboard.write([
+                    new ClipboardItem({ 'image/png': blob })
+                ]);
+                finish('IMAGE COPIED');
+            } catch (e) {
+                // Fallback: download the image
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${window._currentPosterMember?.name || 'member'}-betrayal-record.png`;
+                a.click();
+                finish('IMAGE SAVED');
+            }
+        }, 'image/png');
+    } catch(e) {
+        finish('FAILED');
+    }
+}
+
+/* ---- before Nov 30 2026 (kept for reference) ----
 async function copyPosterImage() {
     const btn = event.target;
-    btn.textContent = '⏳ CAPTURING...';
+    btn.textContent = 'CAPTURING...';
     try {
         const posterEl = document.getElementById('posterContent');
         const canvas = await html2canvas(posterEl, {
@@ -2295,7 +3413,7 @@ async function copyPosterImage() {
                 await navigator.clipboard.write([
                     new ClipboardItem({ 'image/png': blob })
                 ]);
-                btn.textContent = '✅ IMAGE COPIED!';
+                btn.textContent = 'IMAGE COPIED';
             } catch (e) {
                 // Fallback: download the image
                 const url = URL.createObjectURL(blob);
@@ -2303,20 +3421,21 @@ async function copyPosterImage() {
                 a.href = url;
                 a.download = `${window._currentPosterMember?.name || 'member'}-betrayal-record.png`;
                 a.click();
-                btn.textContent = '✅ IMAGE SAVED!';
+                btn.textContent = 'IMAGE SAVED';
             }
-            setTimeout(() => btn.textContent = '🖼 COPY CARD IMAGE', 2000);
+            setTimeout(() => btn.textContent = 'COPY CARD IMAGE', 2000);
         }, 'image/png');
     } catch(e) {
-        btn.textContent = '❌ FAILED';
-        setTimeout(() => btn.textContent = '🖼 COPY CARD IMAGE', 2000);
+        btn.textContent = 'FAILED';
+        setTimeout(() => btn.textContent = 'COPY CARD IMAGE', 2000);
     }
 }
+---- end of old copyPosterImage ---- */
 </script>
 
 
     <!-- Site Footer -->
-    <div style="background:#050505; border-top:1px solid #222; padding:30px 20px; margin-top:40px; text-align:center;">
+    <div class="rv-footer" style="background:#050505; border-top:1px solid #222; padding:30px 20px; margin-top:40px; text-align:center;">
         <div style="max-width:900px; margin:0 auto;">
             <div style="font-family:'Bebas Neue',sans-serif; color:#d4af37; font-size:1rem; margin-bottom:12px;">
                 Rotating Villains
@@ -2325,6 +3444,13 @@ async function copyPosterImage() {
                 An independent political analysis project built on publicly available data.<br>
                 Vote data sourced from <a href="https://voteview.com" target="_blank" style="color:#4682b4;">VoteView</a> (UCLA Political Scientists Lewis, Lo, Nokken &amp; Poole).<br>
                 All voting records are verifiable at <a href="https://voteview.com" target="_blank" style="color:#4682b4;">voteview.com</a> and <a href="https://congress.gov" target="_blank" style="color:#4682b4;">congress.gov</a>.
+            </div>
+            <div style="border-top:1px solid #1a1a1a; padding-top:14px; margin-bottom:14px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#555; line-height:1.7; text-align:left;">
+                <strong>How tiers work.</strong> Tiers use roll-call votes from the 111th, 116th, 118th and 119th Congresses, years when Democrats had enough votes to affect outcomes.
+                A <em>deciding vote</em> is a YES on a Republican-backed measure Democrats could have blocked. A <em>missed</em> vote is an absence on a measure the GOP won by no more than the number of absent Democrats.
+                <strong>Rotating Villain:</strong> 26 or more of these combined, or 6+ deciding votes plus 52+ NO votes against Democratic bills.
+                <strong>Strategic Rotator:</strong> 7 or more combined, or 3+ deciding votes plus 26+ NO votes against Democratic bills.
+                Everyone is judged by the same rule. The test is mechanical: it counts votes by the numbers and does not judge each measure's merit, so some counted votes are amendments or reporting requirements rather than major bills. Every counted vote can be opened from the roster and verified at voteview.com. AIPAC figures count only AIPAC's own committees (direct gifts and United Democracy Project spending for the member); earmarked gifts are listed separately and only when matched to the recipient's own filing; 2026 data is incomplete.
             </div>
             <div style="border-top:1px solid #1a1a1a; padding-top:14px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#444; line-height:1.7;">
                 <em>This site reflects the author's independent political opinion. The terms "betrayal," "villain," and related 
@@ -2339,5 +3465,92 @@ async function copyPosterImage() {
         </div>
     </div>
 
+<script id="rv-pilltip">
+/* Hover / focus / tap popup for any .rv-has-tip pill. One shared element; event delegation, so rows re-rendered by sort/filter keep working. */
+(function () {
+    var tip = document.createElement('div');
+    tip.id = 'rvPillTip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+    var owner = null;
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function place(el) {
+        var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, m = 8;
+        var left = Math.min(Math.max(m, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - m);
+        var top = r.bottom + 8;
+        if (top + th > window.innerHeight - m) top = Math.max(m, r.top - th - 8);     // flip above if no room below
+        tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    }
+    function show(el) {
+        var head = el.getAttribute('data-tip-head') || '', body = el.getAttribute('data-tip-body') || '';
+        if (!head && !body) return;
+        tip.innerHTML = '<div class="rv-tip-head">' + esc(head) + '</div>' + (body ? '<div class="rv-tip-body">' + esc(body) + '</div>' : '');
+        owner = el; el.setAttribute('aria-describedby', 'rvPillTip');
+        place(el); tip.classList.add('on');
+    }
+    function hide() { if (owner) owner.removeAttribute('aria-describedby'); owner = null; tip.classList.remove('on'); }
+    function pillOf(e) { return e.target && e.target.closest ? e.target.closest('.rv-has-tip') : null; }
+    document.addEventListener('mouseover', function (e) { var p = pillOf(e); if (p) show(p); });
+    document.addEventListener('mouseout', function (e) { var p = pillOf(e); if (p && !p.contains(e.relatedTarget)) hide(); });
+    document.addEventListener('focusin', function (e) { var p = pillOf(e); if (p) show(p); });
+    document.addEventListener('focusout', function (e) { if (pillOf(e)) hide(); });
+    document.addEventListener('click', function (e) { var p = pillOf(e); if (p) show(p); else hide(); });   // tap support: no hover on touch screens
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('resize', hide);
+})();
+</script>
+<script id="rv-a11y">
+/* Modal behavior (Nov 2026): Escape, focus in/out, Tab trap, scroll lock. Watches the dialogs instead of patching each opener. */
+(function () {
+    const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [role="button"], [tabindex]:not([tabindex="-1"])';
+    const dialogs = [
+        { el: document.getElementById('betrayalModal'), isOpen: el => el.classList.contains('show'), close: () => window.closeModal && window.closeModal() },
+        { el: document.getElementById('posterModal'),   isOpen: el => el.style.display === 'block',   close: () => window.closePoster && window.closePoster() }
+    ].filter(d => d.el);
+    const wasOpen = new Map(), opener = new Map();
+
+    function visible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+    function focusables(root) { return Array.from(root.querySelectorAll(FOCUSABLE)).filter(visible); }
+    function openDialog() { return dialogs.find(d => d.isOpen(d.el)); }
+
+    function sync() {
+        dialogs.forEach(d => {
+            const now = d.isOpen(d.el), before = !!wasOpen.get(d);
+            if (now === before) return;
+            wasOpen.set(d, now);
+            if (now) {
+                const a = document.activeElement;
+                opener.set(d, a && a !== document.body ? a : null);
+                document.body.style.overflow = 'hidden';
+                // wait a frame: the card dialog renders its content asynchronously
+                requestAnimationFrame(() => {
+                    const f = focusables(d.el);
+                    const target = d.el.querySelector('.close, #posterInner > button') || f[0];
+                    if (target && visible(target)) target.focus({ preventScroll: true });
+                });
+            } else {
+                if (!openDialog()) document.body.style.overflow = '';
+                const o = opener.get(d);
+                if (o && document.contains(o)) o.focus({ preventScroll: true });
+                opener.set(d, null);
+            }
+        });
+    }
+    const mo = new MutationObserver(sync);
+    dialogs.forEach(d => mo.observe(d.el, { attributes: true, attributeFilter: ['class', 'style'] }));
+
+    document.addEventListener('keydown', e => {
+        const d = openDialog();
+        if (!d) return;
+        if (e.key === 'Escape') { e.preventDefault(); d.close(); return; }
+        if (e.key !== 'Tab') return;
+        const f = focusables(d.el);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1], active = document.activeElement;
+        if (!d.el.contains(active)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    });
+})();
+</script>
 </body>
 </html>
