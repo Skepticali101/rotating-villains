@@ -791,6 +791,7 @@ tr:hover { background: var(--mist); }
             <a href="#membersSection">Members</a>
             <!-- hidden sections (restore with their sections): Industries #categorySection, Trends #trendSection, Blocked Bills #killingTheirOwnSection -->
             <a href="#closestCallsSection">Closest Calls</a>
+            <a href="#auditSection">Accuracy</a>
         </nav>
     </header>
     <section class="rv-hero" id="top">
@@ -3449,12 +3450,28 @@ async function copyPosterImage() {
             <div style="border-top:1px solid #1a1a1a; padding-top:14px; margin-bottom:14px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#555; line-height:1.7; text-align:left;">
                 <strong>How tiers work.</strong> Tiers use roll-call votes from the 111th, 116th, 118th and 119th Congresses, years when Democrats had enough votes to affect outcomes.
                 A <em>deciding vote</em> is a YES on a Republican-backed measure Democrats could have blocked. A <em>missed</em> vote is an absence on a measure the GOP won by no more than the number of absent Democrats.
-                <strong>Rotating Villain:</strong> 13 or more of these combined, or 6+ deciding votes plus 47+ NO votes on measures most Democrats voted for.
-                <strong>Strategic Rotator:</strong> 3 or more combined, or at least 1 deciding vote plus 24+ NO votes on measures most Democrats voted for.
-                <strong>Rarely Rotates:</strong> everyone else (2 or fewer of these, without a pattern of NO votes against most Democrats).
+                A member's <em>chances</em> are the roll calls where a Democratic YES or absence could have helped the GOP win: every deciding-vote measure, plus every measure the GOP won by no more than the number of absent Democrats, that took place while the member was in office. A measure only counts if it actually passed.
+                <strong>Rotating Villain:</strong> at least 10 deciding or missed votes combined, and at least 15% (about 1 in 7) of their chances.
+                <strong>Strategic Rotator:</strong> at least 3 combined, and at least 5% (1 in 20) of their chances.
+                <strong>Rarely Rotates:</strong> everyone else.
+                <!-- Dec 2 2026 (tier rule C) replaced: RV 13+ combined or 6+ deciding with 47+ NO votes on measures most Democrats voted for; SR 3+ combined or 1+ deciding with 24+ such NO votes. NO votes against most Democrats are still shown on each member's page but no longer set the tier. -->
                 <!-- before Nov 30 2026 evening: RV 26+ combined (first tried 15); SR 7+ combined or 3+ deciding with 24+ NO votes -->
                 <!-- before Nov 30 2026 evening (52+ / 26+ NO votes against Democratic bills; the count wrongly included votes where most Democrats also voted NO) -->
                 Everyone is judged by the same rule. The test is mechanical: it counts votes by the numbers and does not judge each measure's merit, so some counted votes are amendments or reporting requirements rather than major bills. Every counted vote can be opened from the roster and verified at voteview.com. AIPAC figures count only AIPAC's own committees (direct gifts and United Democracy Project spending for the member); earmarked gifts are listed separately and only when matched to the recipient's own filing; 2026 data is incomplete.
+            </div>
+            <!-- Dec 3 2026: accuracy audit summary (audit steps 1-6). Update the date and numbers every time the audit is re-run. -->
+            <div id="auditSection" style="border-top:1px solid #1a1a1a; padding-top:14px; margin-bottom:14px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#555; line-height:1.7; text-align:left;">
+                <strong style="color:#d4af37;">Accuracy audit &middot; last run December 3, 2026.</strong>
+                <details style="margin-top:6px;">
+                    <summary style="cursor:pointer; color:#4682b4;">How the numbers were checked, and what is not yet verified</summary>
+                    <p><strong>Votes and tiers.</strong> Every vote count, key vote, absence and tier was recomputed from scratch from the raw Voteview files by a separate script, then compared member by member with the database behind this site. Result: 11,317 roll calls with 0 count differences; 568 of 568 members matched on votes, absences and tier; all 135 key votes matched on both sides.</p>
+                    <p><strong>Rules.</strong> A key vote must have actually passed (per the Voteview result text). A measure counts as a Republican bill only if most Republicans voted for it and most Democrats did not. Independents who caucus with Democrats (Sanders, King, Sinema, Manchin) are counted as Democrats; members who left the caucus are not. Tiers use the rule in &ldquo;How tiers work&rdquo; above. 45 members sit exactly one counted vote below a tier cutoff, so a single vote moves them.</p>
+                    <p><strong>Money.</strong> Campaign-finance figures were checked against the FEC API (401 of 401 members matched). United Democracy Project spending matches the FEC&rsquo;s own committee totals in all three cycles, and a second pull of the FEC&rsquo;s per-candidate totals agreed with it for every member on the roster except one (being checked by hand). Earmarked gifts count only where the recipient&rsquo;s own filing confirms them one-for-one; a committee tied to more than one person is credited to nobody. AIPAC PAC&rsquo;s direct gifts differ from recipients&rsquo; reports in total by 1.7% (2022), 6.4% (2024) and 15.5% (2026), so a pill is withheld whenever the two filings disagree on whether any gift was made.</p>
+                    <p><strong>Biographical data.</strong> Birth years, deaths and names come from Voteview; photos come from the Congressional Bioguide where one exists. Members who have died are shown without an age.</p>
+                    <p><strong>Checked against the official record.</strong> A sample of 137 recorded votes (29 members, 97 roll calls, including votes the site deliberately does not count) was checked against the House Clerk and Senate.gov: the member&rsquo;s vote, the totals and the result matched in every case. The sample is not every vote; every vote is recomputed from Voteview as described above.</p>
+                    <p><strong>Not yet verified.</strong> Birth years for two newly sworn-in members, and a few individual FEC figures that await a hand check on FEC.gov.</p>
+                    <p><strong>Known limits.</strong> Only the 111th, 116th, 118th and 119th Congresses are scored. 111th House totals here include the six delegates&rsquo; votes in the Committee of the Whole, as the official House tallies do; Voteview&rsquo;s own totals leave them out. Ten roll calls whose result is a ruling or Speaker election, not a pass/fail, are never counted. The &ldquo;would it have failed&rdquo; test uses a simple majority even where a supermajority was required, which can only undercount. Spotted an error? Open an issue on <a href="https://github.com/Skepticali101/rotating-villains" target="_blank" style="color:#4682b4;">GitHub</a>.</p>
+                </details>
             </div>
             <div style="border-top:1px solid #1a1a1a; padding-top:14px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#444; line-height:1.7;">
                 <em>This site reflects the author's independent political opinion. The terms "betrayal," "villain," and related 
